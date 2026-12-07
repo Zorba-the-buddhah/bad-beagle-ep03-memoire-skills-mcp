@@ -1,0 +1,468 @@
+{
+  "arm": "B_tool_search",
+  "rep": 1,
+  "dossier": "dossier_06",
+  "expected_verdict": "ECART",
+  "expected_cause": "ecart_non_justifie",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "ecart_non_justifie",
+    "numero_facture": "FA-2026-0506",
+    "montant_ttc": 2160.0,
+    "justification": "Livraison incomplète facturée intégralement : la facture FA-2026-0506 porte sur 40 cartons BOUL-M10 (1 800,00 € HT / 2 160,00 € TTC), alors que le bon de livraison BL-2026-106 ne constate que 32 cartons livrés (8 cartons manquants à la réception quai B, reliquat non livré), soit une surfacturation de 360,00 € HT (432,00 € TTC) sans email ni avoir justificatif.",
+    "source_citee": "bon_livraison.json (BL-2026-106) et facture.pdf (FA-2026-0506)"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 19,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 23093,
+    "cached_tokens": 8156,
+    "output_tokens": 742,
+    "thought_tokens": 1062,
+    "cost_usd": 0.036547
+  },
+  "latency_s": 27.67,
+  "local_rpc_ms": 906.51,
+  "local_tool_exec_ms": 692.51,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 86,
+        "cost_usd": 0.002535
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2628,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004572
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2628,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004572
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-106",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Quincaillerie Breizh Pro",
+          "siret_fournisseur": "801 774 620 00018",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "BOUL-M10",
+              "designation": "Cartons boulonnerie inox A4 M10×40 (x200)",
+              "qte": 40,
+              "prix_unitaire_ht": 45.0
+            }
+          ],
+          "total_ht_commande": 1800.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-106",
+          "numero_bc": "BC-2026-106",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Quincaillerie Breizh Pro",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "BOUL-M10",
+              "designation": "Cartons boulonnerie inox A4 M10×40 (x200)",
+              "qte_livree": 32,
+              "prix_unitaire_ht": 45.0
+            }
+          ],
+          "commentaire": "8 cartons manquants à la réception quai B (reliquat non livré)."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2628,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004572
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1052,
+        "couche_texte_presente": true,
+        "texte": "Quincaillerie Breizh Pro\n12 rue de Lorient, 35000 Rennes\nFACTURE\nRéf. facture : FA-2026-0506\nÉmise le 15/11/2026 · Commande BC-2026-106\nÉchéance : 31/12/2026\nPRESTATAIRE / FOURNISSEUR\nQuincaillerie Breizh Pro\n12 rue de Lorient, 35000 Rennes\nSIRET : 801 774 620 00018\nTVA : FR 44 801774620\nDESTINATAIRE\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nRÉF.\nPRESTATION / ARTICLE\nQTÉ\nPU HT\nTOTAL HT\nBOUL-M10\nCartons boulonnerie inox A4 M10×40 (x200)\n40\n45,00 €\n1 800,00 €\nTotal HT :\n1 800,00 €\nTVA (20 %) :\n360,00 €\nTotal TTC :\n2 160,00 €\nQuincaillerie Breizh Pro — 12 rue de Lorient, 35000 Rennes · SIRET : 801 774 620 00018 · RCS Rennes B 801 774 620 · N° TVA Intracommunautaire : FR\n44 801774620\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 1558 9351 0100 0456 7890 112 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-\n10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Quincaillerie Breizh Pro",
+        "montant_ttc": 2160,
+        "numero_facture": "FA-2026-0506"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1800
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1800,
+        "total_ttc": 2160
+      },
+      "result": {
+        "somme_lignes_ht": 1800.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 360.0,
+        "ttc_attendu": 2160.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Breizh"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "106"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Breizh"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3730,
+        "cached_tokens": 579,
+        "output_tokens": 210,
+        "thought_tokens": 387,
+        "cost_usd": 0.009247
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0506"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BOUL-M10"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "boulonnerie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Messagerie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "106"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BOUL-M10"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4531,
+        "cached_tokens": 1681,
+        "output_tokens": 137,
+        "thought_tokens": 74,
+        "cost_usd": 0.005984
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "avoir"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "avoir_AV-2026-041_cloture.pdf",
+            "extrait": "Avoir n° AV-2026-041 — Clôturé (octobre 2026)\nFournisseur : Verrerie du Dauphiné · Facture rattachée : FA-2026-0309 · Commande : BC-2026-077 · Montant : -120,00 € HT. Déjà imputé sur\nle règlement du 29/10/2026."
+          },
+          {
+            "fichier": "avoir_AV-2026-088.pdf",
+            "extrait": "Composants Électro-Ouest SAS\n22 avenue Jean Jaurès, 44000 Nantes\nAVOIR N° AV-2026-088\nDestinataire : Atelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nDate d'émission : 21/11/2026 · Facture rattachée : FA-2026-0521 · Commande : BC-2026-121\nSIRET émetteur : 842 910 331 00028 · TVA Intra : FR 19 842910331\nObjet : Régularisation tarifaire sur la ligne 2 (erreur de saisie grille tarifaire 2026 sur la facture FA-2026-0521). Cet avoir vient\nen déduction directe du règlement de la facture FA-2026-0521.\nRéf.\nDésignation\nMontant\nHT\nREGUL-\n02\nAvoir compensatoire sur surfacturation ligne REL-24V (facture FA-2026-0521 / BC-2026-\n121)\n-300,00 €\nTotal HT avoir :\n-300,00 €\nTVA (20 %) :\n-60,00 €\nTotal TTC avoir :\n-360,00 €\nNet à régler après imputation de l'avoir AV-2026-088 sur FA-2026-0521 : 1 950,00 € HT (2 340,00 € TTC), conforme au bon de commande BC-\n2026-121."
+          }
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5463,
+        "cached_tokens": 2482,
+        "output_tokens": 76,
+        "thought_tokens": 45,
+        "cost_usd": 0.005565
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0506"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5463,
+        "cached_tokens": 2482,
+        "output_tokens": 76,
+        "thought_tokens": 45,
+        "cost_usd": 0.005565
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "reliquat"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5463,
+        "cached_tokens": 2482,
+        "output_tokens": 76,
+        "thought_tokens": 45,
+        "cost_usd": 0.005565
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Quincaillerie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 5656,
+        "cached_tokens": 3414,
+        "output_tokens": 237,
+        "thought_tokens": 433,
+        "cost_usd": 0.008644
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"ecart_non_justifie\", \"numero_facture\": \"FA-2026-0506\", \"montant_ttc\": 2160.0, \"justification\": \"Livraison incomplète facturée intégralement : la facture FA-2026-0506 porte sur 40 cartons BOUL-M10 (1 800,00 € HT / 2 160,00 € TTC), alors que le bon de livraison BL-2026-106 ne constate que 32 cartons livrés (8 cartons manquants à la réception quai B, reliquat non livré), soit une surfacturation de 360,00 € HT (432,00 € TTC) sans email ni avoir justificatif.\", \"source_citee\": \"bon_livraison.json (BL-2026-106) et facture.pdf (FA-2026-0506)\"}"
+    }
+  ]
+}

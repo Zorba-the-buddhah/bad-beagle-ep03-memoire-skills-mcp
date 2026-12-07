@@ -1,0 +1,286 @@
+{
+  "arm": "A",
+  "rep": 1,
+  "dossier": "dossier_07",
+  "expected_verdict": "ECART",
+  "expected_cause": "siret_manquant",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "siret_manquant",
+    "numero_facture": "FA-2026-0507",
+    "montant_ttc": 1344.0,
+    "justification": "Le numéro SIRET fournisseur (14 chiffres) ne figure pas sur la facture FA-2026-0507, qui indique 'SIRET : non renseigné' et 'Immatriculation en cours', en infraction avec les mentions légales obligatoires (contrôle 1).",
+    "source_citee": "facture.pdf"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 4,
+  "tool_calls": 11,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 10675,
+    "cached_tokens": 1673,
+    "output_tokens": 460,
+    "thought_tokens": 316,
+    "cost_usd": 0.019448
+  },
+  "latency_s": 14.07,
+  "local_rpc_ms": 0.0,
+  "local_tool_exec_ms": 140.32,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 19,
+        "cost_usd": 0.002908
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 19,
+        "cost_usd": 0.002908
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-107",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Atelier Graphique Lumières",
+          "siret_fournisseur": "889 331 042 00011",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "MAQ-FICHE",
+              "designation": "Mise en page fiches produits gamme 2027 (8 fiches)",
+              "qte": 8,
+              "prix_unitaire_ht": 140.0
+            }
+          ],
+          "total_ht_commande": 1120.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-107",
+          "numero_bc": "BC-2026-107",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Atelier Graphique Lumières",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "MAQ-FICHE",
+              "designation": "Mise en page fiches produits gamme 2027 (8 fiches)",
+              "qte_livree": 8,
+              "prix_unitaire_ht": 140.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 19,
+        "cost_usd": 0.002908
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1016,
+        "couche_texte_presente": true,
+        "texte": "Atelier Graphique\nLumières\n3 place Sathonay, 69001 Lyon\nSIRET :\nnon renseigné\nRCS :\nLyon B 889 331 042\nTVA Intra :\nFR 88 889331042\nIBAN :\nFR76 3000 4001 2200 0102 3341 509\nÉchéance :\n31/12/2026\nFACTURE\nFacture n° : FA-2026-0507 · 16/11/2026\nAtelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nBon de commande : BC-2026-107 · TVA : FR 42 904118220\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nHT\nMAQ-\nFICHE\nMise en page fiches produits gamme 2027 (8\nfiches)\n8\n140,00 €\n1 120,00 €\nMontant HT :\n1 120,00 €\nTVA 20,0 % :\n224,00 €\nÀ payer :\n1 344,00 €\nAtelier Graphique Lumières — 3 place Sathonay, 69001 Lyon · Immatriculation en cours · RCS Lyon B 889 331 042 · N°\nTVA Intracommunautaire : FR 88 889331042\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 4001 2200 0102 3341 509 · Escompte pour\npaiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de\nrecouvrement de 40,00 € (art. L441-10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2662,
+        "cached_tokens": 0,
+        "output_tokens": 195,
+        "thought_tokens": 71,
+        "cost_usd": 0.005988
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Atelier Graphique Lumières",
+        "montant_ttc": 1344,
+        "numero_facture": "FA-2026-0507"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2662,
+        "cached_tokens": 0,
+        "output_tokens": 195,
+        "thought_tokens": 71,
+        "cost_usd": 0.005988
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1120
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1120,
+        "total_ttc": 1344
+      },
+      "result": {
+        "somme_lignes_ht": 1120.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 224.0,
+        "ttc_attendu": 1344.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2662,
+        "cached_tokens": 0,
+        "output_tokens": 195,
+        "thought_tokens": 71,
+        "cost_usd": 0.005988
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Atelier Graphique Lumières"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2662,
+        "cached_tokens": 0,
+        "output_tokens": 195,
+        "thought_tokens": 71,
+        "cost_usd": 0.005988
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0507"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2662,
+        "cached_tokens": 0,
+        "output_tokens": 195,
+        "thought_tokens": 71,
+        "cost_usd": 0.005988
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Atelier Graphique Lumières"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3109,
+        "cached_tokens": 613,
+        "output_tokens": 89,
+        "thought_tokens": 25,
+        "cost_usd": 0.004645
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-107"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3109,
+        "cached_tokens": 613,
+        "output_tokens": 89,
+        "thought_tokens": 25,
+        "cost_usd": 0.004645
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-107"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3109,
+        "cached_tokens": 613,
+        "output_tokens": 89,
+        "thought_tokens": 25,
+        "cost_usd": 0.004645
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0507"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3295,
+        "cached_tokens": 1060,
+        "output_tokens": 129,
+        "thought_tokens": 201,
+        "cost_usd": 0.005907
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"siret_manquant\", \"numero_facture\": \"FA-2026-0507\", \"montant_ttc\": 1344.0, \"justification\": \"Le numéro SIRET fournisseur (14 chiffres) ne figure pas sur la facture FA-2026-0507, qui indique 'SIRET : non renseigné' et 'Immatriculation en cours', en infraction avec les mentions légales obligatoires (contrôle 1).\", \"source_citee\": \"facture.pdf\"}"
+    }
+  ]
+}

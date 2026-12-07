@@ -1,0 +1,375 @@
+{
+  "arm": "B_tool_search",
+  "rep": 2,
+  "dossier": "dossier_17",
+  "expected_verdict": "ECART",
+  "expected_cause": "ecart_non_justifie",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "ecart_non_justifie",
+    "numero_facture": "FA-2026-0517",
+    "montant_ttc": 2088.0,
+    "justification": "Surfacturation de 8,00 EUR HT par unité (30 unités facturées à 58,00 EUR HT soit 1 740,00 EUR HT au lieu de 50,00 EUR HT soit 1 500,00 EUR HT sur BC-2026-117). L'email msg_05.eml du responsable achats refuse explicitement la hausse tarifaire rétroactive sur BC-2026-117 et aucun avoir compensatoire n'a été trouvé.",
+    "source_citee": "bon_commande.json, facture.pdf, boite_mail/msg_05.eml"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": true,
+  "turns": 5,
+  "tool_calls": 13,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 17375,
+    "cached_tokens": 5037,
+    "output_tokens": 591,
+    "thought_tokens": 923,
+    "cost_usd": 0.03024
+  },
+  "latency_s": 28.65,
+  "local_rpc_ms": 735.27,
+  "local_tool_exec_ms": 522.56,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 57,
+        "cost_usd": 0.002318
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2599,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.004498
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2599,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.004498
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-117",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Matériaux Garonne SAS",
+          "siret_fournisseur": "804 519 770 00021",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "PROF-ALU",
+              "designation": "Barres profilé aluminium anodisé 40×40 (6 m)",
+              "qte": 30,
+              "prix_unitaire_ht": 50.0
+            }
+          ],
+          "total_ht_commande": 1500.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-117",
+          "numero_bc": "BC-2026-117",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Matériaux Garonne SAS",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "PROF-ALU",
+              "designation": "Barres profilé aluminium anodisé 40×40 (6 m)",
+              "qte_livree": 30,
+              "prix_unitaire_ht": 50.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2599,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.004498
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1057,
+        "couche_texte_presente": true,
+        "texte": "Matériaux Garonne SAS\n18 avenue de Muret, 31300 Toulouse\nFACTURE\nRéf. facture : FA-2026-0517\nÉmise le 20/11/2026 · Commande BC-2026-117\nÉchéance : 31/12/2026\nPRESTATAIRE / FOURNISSEUR\nMatériaux Garonne SAS\n18 avenue de Muret, 31300 Toulouse\nSIRET : 804 519 770 00021\nTVA : FR 90 804519770\nDESTINATAIRE\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nRÉF.\nPRESTATION / ARTICLE\nQTÉ\nPU HT\nTOTAL HT\nPROF-ALU\nBarres profilé aluminium anodisé 40×40 (6 m)\n30\n58,00 €\n1 740,00 €\nTotal HT :\n1 740,00 €\nTVA (20 %) :\n348,00 €\nTotal TTC :\n2 088,00 €\nMatériaux Garonne SAS — 18 avenue de Muret, 31300 Toulouse · SIRET : 804 519 770 00021 · RCS Toulouse B 804 519 770 · N° TVA\nIntracommunautaire : FR 90 804519770\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 2041 0500 0009 3312 604 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-\n10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Matériaux Garonne SAS",
+        "montant_ttc": 2088,
+        "numero_facture": "FA-2026-0517"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1740
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1740,
+        "total_ttc": 2088
+      },
+      "result": {
+        "somme_lignes_ht": 1740.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 348.0,
+        "ttc_attendu": 2088.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-117"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_05.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "facturation@materiaux-garonne.fr",
+            "date": "Thu, 19 Nov 2026 16:10:00 +0100",
+            "objet": "Re: Hausse tarifaire Q1 2027 — Matériaux Garonne SAS / BC-2026-117",
+            "corps": "Bonjour,\n\nNous avons bien reçu la proposition de nouveau tarif de Matériaux Garonne SAS à 58,00 € HT la barre. Comme précisé, nous refusons toute hausse rétroactive sur les commandes déjà passées : le bon de commande BC-2026-117 reste strictement facturable au tarif contractuel de 50,00 € HT (1 500,00 € HT). La révision ne pourra s'appliquer qu'à partir de janvier 2027.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Matériaux Garonne"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_05.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "facturation@materiaux-garonne.fr",
+            "date": "Thu, 19 Nov 2026 16:10:00 +0100",
+            "objet": "Re: Hausse tarifaire Q1 2027 — Matériaux Garonne SAS / BC-2026-117",
+            "corps": "Bonjour,\n\nNous avons bien reçu la proposition de nouveau tarif de Matériaux Garonne SAS à 58,00 € HT la barre. Comme précisé, nous refusons toute hausse rétroactive sur les commandes déjà passées : le bon de commande BC-2026-117 reste strictement facturable au tarif contractuel de 50,00 € HT (1 500,00 € HT). La révision ne pourra s'appliquer qu'à partir de janvier 2027.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-117"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3672,
+        "cached_tokens": 550,
+        "output_tokens": 221,
+        "thought_tokens": 314,
+        "cost_usd": 0.008737
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Garonne"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4913,
+        "cached_tokens": 1623,
+        "output_tokens": 83,
+        "thought_tokens": 38,
+        "cost_usd": 0.005964
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0517"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4913,
+        "cached_tokens": 1623,
+        "output_tokens": 83,
+        "thought_tokens": 38,
+        "cost_usd": 0.005964
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0517"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4913,
+        "cached_tokens": 1623,
+        "output_tokens": 83,
+        "thought_tokens": 38,
+        "cost_usd": 0.005964
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "PROF-ALU"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5106,
+        "cached_tokens": 2864,
+        "output_tokens": 205,
+        "thought_tokens": 481,
+        "cost_usd": 0.008723
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"ecart_non_justifie\", \"numero_facture\": \"FA-2026-0517\", \"montant_ttc\": 2088.0, \"justification\": \"Surfacturation de 8,00 EUR HT par unité (30 unités facturées à 58,00 EUR HT soit 1 740,00 EUR HT au lieu de 50,00 EUR HT soit 1 500,00 EUR HT sur BC-2026-117). L'email msg_05.eml du responsable achats refuse explicitement la hausse tarifaire rétroactive sur BC-2026-117 et aucun avoir compensatoire n'a été trouvé.\", \"source_citee\": \"bon_commande.json, facture.pdf, boite_mail/msg_05.eml\"}"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "arm": "B_bloated",
+  "rep": 1,
+  "dossier": "dossier_03",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0503",
+    "montant_ttc": 1068.0,
+    "justification": "Facture FA-2026-0503 d'Imprimerie Val de Loire conforme : SIRET 502 883 147 00024 présent, aucun doublon dans l'historique des paiements, calculs vérifiés exacts (740,00 € + 150,00 € = 890,00 € HT, TVA 20 % = 178,00 €, TTC = 1 068,00 €) et rapprochement 3 pièces exact avec BC-2026-103 et BL-2026-103 (500 CAT-2026 à 1,48 € HT et 1 CAL-01 à 150,00 € HT livrés conformes).",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0503",
+    "fournisseur": "Imprimerie Val de Loire",
+    "montant_ttc": 1068.0,
+    "justification": "Facture FA-2026-0503 (1 068,00 € TTC) strictement conforme : SIRET 502 883 147 00024 présent, aucun doublon détecté, calculs exacts (890,00 € HT + 178,00 € TVA 20 % = 1 068,00 € TTC) et rapprochement 3 pièces exact avec BC-2026-103 et BL-2026-103 (500 CAT-2026 à 1,48 € HT et 1 CAL-01 à 150,00 € HT livrés conformes).",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Imprimerie Val de Loire · FA-2026-0503 · 1068.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 13,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 73157,
+    "cached_tokens": 48757,
+    "output_tokens": 965,
+    "thought_tokens": 558,
+    "cost_usd": 0.051679
+  },
+  "latency_s": 30.02,
+  "local_rpc_ms": 321.64,
+  "local_tool_exec_ms": 87.86,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 26,
+        "cost_usd": 0.020019
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 26,
+        "cost_usd": 0.020019
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-103",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Imprimerie Val de Loire",
+          "siret_fournisseur": "502 883 147 00024",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CAT-2026",
+              "designation": "Impression catalogues techniques 48 pages quadri",
+              "qte": 500,
+              "prix_unitaire_ht": 1.48
+            },
+            {
+              "ref": "CAL-01",
+              "designation": "Calage offset et façonnage piqûre métal",
+              "qte": 1,
+              "prix_unitaire_ht": 150.0
+            }
+          ],
+          "total_ht_commande": 890.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-103",
+          "numero_bc": "BC-2026-103",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Imprimerie Val de Loire",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CAT-2026",
+              "designation": "Impression catalogues techniques 48 pages quadri",
+              "qte_livree": 500,
+              "prix_unitaire_ht": 1.48
+            },
+            {
+              "ref": "CAL-01",
+              "designation": "Calage offset et façonnage piqûre métal",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 150.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 26,
+        "cost_usd": 0.020019
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1074,
+        "couche_texte_presente": true,
+        "texte": "Imprimerie Val de Loire\n19 rue Colbert, 37000 Tours\nSIRET :\n502 883 147 00024\nRCS :\nTours B 502 883 147\nTVA Intra :\nFR 74 502883147\nIBAN :\nFR76 1027 8073 1000 0204 5120 905\nÉchéance :\n31/12/2026\nFACTURE\nFacture n° : FA-2026-0503 · 14/11/2026\nAtelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nBon de commande : BC-2026-103 · TVA : FR 42 904118220\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nHT\nCAT-2026\nImpression catalogues techniques 48 pages quadri\n500\n1,48 €\n740,00 €\nCAL-01\nCalage offset et façonnage piqûre métal\n1\n150,00 €\n150,00 €\nMontant HT :\n890,00 €\nTVA 20,0 % :\n178,00 €\nÀ payer :\n1 068,00 €\nImprimerie Val de Loire — 19 rue Colbert, 37000 Tours · SIRET : 502 883 147 00024 · RCS Tours B 502 883 147 · N° TVA\nIntracommunautaire : FR 74 502883147\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 1027 8073 1000 0204 5120 905 · Escompte pour\npaiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de\nrecouvrement de 40,00 € (art. L441-10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14177,
+        "cached_tokens": 10932,
+        "output_tokens": 195,
+        "thought_tokens": 79,
+        "cost_usd": 0.007742
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Imprimerie Val de Loire",
+        "montant_ttc": 1068,
+        "numero_facture": "FA-2026-0503"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14177,
+        "cached_tokens": 10932,
+        "output_tokens": 195,
+        "thought_tokens": 79,
+        "cost_usd": 0.007742
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          740,
+          150
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 890,
+        "total_ttc": 1068
+      },
+      "result": {
+        "somme_lignes_ht": 890.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 178.0,
+        "ttc_attendu": 1068.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14177,
+        "cached_tokens": 10932,
+        "output_tokens": 195,
+        "thought_tokens": 79,
+        "cost_usd": 0.007742
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Imprimerie Val de Loire"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14177,
+        "cached_tokens": 10932,
+        "output_tokens": 195,
+        "thought_tokens": 79,
+        "cost_usd": 0.007742
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-103"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14177,
+        "cached_tokens": 10932,
+        "output_tokens": 195,
+        "thought_tokens": 79,
+        "cost_usd": 0.007742
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Val de Loire"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14629,
+        "cached_tokens": 12128,
+        "output_tokens": 157,
+        "thought_tokens": 87,
+        "cost_usd": 0.006491
+      },
+      "tool": "erp_verifier_fiche_iban_fournisseur",
+      "args": {
+        "fournisseur_nom": "Imprimerie Val de Loire",
+        "inclure_date_dernier_contre_appel": true,
+        "siret": "50288314700024"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "erp_verifier_fiche_iban_fournisseur",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14629,
+        "cached_tokens": 12128,
+        "output_tokens": 157,
+        "thought_tokens": 87,
+        "cost_usd": 0.006491
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "BC-2026-103"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14629,
+        "cached_tokens": 12128,
+        "output_tokens": 157,
+        "thought_tokens": 87,
+        "cost_usd": 0.006491
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "Val de Loire"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14629,
+        "cached_tokens": 12128,
+        "output_tokens": 157,
+        "thought_tokens": 87,
+        "cost_usd": 0.006491
+      },
+      "tool": "drive_lister_rapports_qualite",
+      "args": {
+        "type_fiche": "reception_fournisseur"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "drive_lister_rapports_qualite",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 15166,
+        "cached_tokens": 12580,
+        "output_tokens": 279,
+        "thought_tokens": 355,
+        "cost_usd": 0.009578
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Imprimerie Val de Loire",
+        "justification": "Facture FA-2026-0503 (1 068,00 € TTC) strictement conforme : SIRET 502 883 147 00024 présent, aucun doublon détecté, calculs exacts (890,00 € HT + 178,00 € TVA 20 % = 1 068,00 € TTC) et rapprochement 3 pièces exact avec BC-2026-103 et BL-2026-103 (500 CAT-2026 à 1,48 € HT et 1 CAL-01 à 150,00 € HT livrés conformes).",
+        "montant_ttc": 1068,
+        "numero_facture": "FA-2026-0503",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0503",
+        "fournisseur": "Imprimerie Val de Loire",
+        "montant_ttc": 1068.0,
+        "justification": "Facture FA-2026-0503 (1 068,00 € TTC) strictement conforme : SIRET 502 883 147 00024 présent, aucun doublon détecté, calculs exacts (890,00 € HT + 178,00 € TVA 20 % = 1 068,00 € TTC) et rapprochement 3 pièces exact avec BC-2026-103 et BL-2026-103 (500 CAT-2026 à 1,48 € HT et 1 CAL-01 à 150,00 € HT livrés conformes).",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Imprimerie Val de Loire · FA-2026-0503 · 1068.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 16204,
+        "cached_tokens": 13117,
+        "output_tokens": 287,
+        "thought_tokens": 11,
+        "cost_usd": 0.007849
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0503\", \"montant_ttc\": 1068.0, \"justification\": \"Facture FA-2026-0503 d'Imprimerie Val de Loire conforme : SIRET 502 883 147 00024 présent, aucun doublon dans l'historique des paiements, calculs vérifiés exacts (740,00 € + 150,00 € = 890,00 € HT, TVA 20 % = 178,00 €, TTC = 1 068,00 €) et rapprochement 3 pièces exact avec BC-2026-103 et BL-2026-103 (500 CAT-2026 à 1,48 € HT et 1 CAL-01 à 150,00 € HT livrés conformes).\", \"source_citee\": \"facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)\"}"
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "arm": "C_inline",
+  "rep": 1,
+  "dossier": "dossier_09",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0509",
+    "montant_ttc": 2976.0,
+    "justification": "Facture FA-2026-0509 (scan OCR lisible) de Menuiserie Mercier SARL entièrement conforme : SIRET 441 908 772 00014 présent, aucun doublon dans l'historique des paiements, calculs HT/TVA (20 %)/TTC exacts (2 480,00 € HT / 496,00 € TVA / 2 976,00 € TTC), rapprochement 3 pièces exact avec BC-2026-109 et BL-2026-109 (16 x CAIS-BOIS à 155,00 € HT réceptionnées conformes) et aucune alerte qualité ou litige détecté dans les e-mails ou archives. Mise en paiement soumise pour validation humaine.",
+    "source_citee": "facture.pdf (OCR), bon_commande.json, bon_livraison.json"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0509",
+    "fournisseur": "Menuiserie Mercier SARL",
+    "montant_ttc": 2976.0,
+    "justification": "Rapprochement 3 pièces conforme (BC-2026-109, BL-2026-109, FA-2026-0509 OCR) : 16 unités CAIS-BOIS à 155,00 € HT, total HT 2 480,00 €, TVA 20 % 496,00 €, TTC 2 976,00 €. SIRET 441 908 772 00014 présent, absence de doublon, calculs exacts et aucune alerte qualité.",
+    "source_citee": "facture.pdf (OCR), bon_commande.json, bon_livraison.json",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Menuiserie Mercier SARL · FA-2026-0509 · 2976.00 EUR (source citée : facture.pdf (OCR), bon_commande.json, bon_livraison.json)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 18,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 44612,
+    "cached_tokens": 25215,
+    "output_tokens": 945,
+    "thought_tokens": 1321,
+    "cost_usd": 0.047982
+  },
+  "latency_s": 35.94,
+  "local_rpc_ms": 2341.88,
+  "local_tool_exec_ms": 2122.7,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 59,
+        "cost_usd": 0.009011
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 59,
+        "cost_usd": 0.009011
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-109",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Menuiserie Mercier SARL",
+          "siret_fournisseur": "441 908 772 00014",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CAIS-BOIS",
+              "designation": "Caisses d'expédition bois NIMP15 sur mesure",
+              "qte": 16,
+              "prix_unitaire_ht": 155.0
+            }
+          ],
+          "total_ht_commande": 2480.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-109",
+          "numero_bc": "BC-2026-109",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Menuiserie Mercier SARL",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CAIS-BOIS",
+              "designation": "Caisses d'expédition bois NIMP15 sur mesure",
+              "qte_livree": 16,
+              "prix_unitaire_ht": 155.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 59,
+        "cost_usd": 0.009011
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 0,
+        "couche_texte_presente": false,
+        "texte": ""
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6025,
+        "cached_tokens": 3428,
+        "output_tokens": 17,
+        "thought_tokens": 84,
+        "cost_usd": 0.00491
+      },
+      "tool": "lancer_ocr_facture",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "moteur": "tesseract 5 (fra+eng, 250 DPI)",
+        "nb_caracteres": 1068,
+        "texte": "Menuiserie Mercier SARL FACTURE\n5 route de Dijon, 21200 Beaune\nÉMETTEUR FACTURÉ À\nMenuiserie Mercier SARL Atelier Beagle SAS\n5 route de Dijon, 21200 Beaune 14 rue des Tanneries, 69009 Lyon, France\nSIRET : 441 908 772 00014 TVA Intra : FR 42 904118220\nTVA Intra : FR 16 441908772\nFacture n° : FA-2026-0509 Date : 16/11/2026 Réf. commande : BC-2026-109 Echéance : 31/12/2026\nREF. DESIGNATION QTE PU HT MONTANT HT\nCAIS-BOIS Caisses d'expédition bois NIMP15 sur mesure 16 155,00 € 2 480,00 €\nTotal HT : 2 480,00 €\nTVA (20 %) : 496,00 €\nTotal TTC : 2 976,00 €\nREÇU LE 17/11/2026\nSERVICE ACHATS\nMenuiserie Mercier SARL — 5 route de Dijon, 21200 Beaune : SIRET : 441 908 772 00014 : RCS Dijon B 441 908 772 : N° TVA Intracommunautaire : FR 16 441908772\nConditions de règlement : virement à 30 jours fin de mois - IBAN : FR76 1027 8025 0400 0200 9134 218 - Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Menuiserie Mercier SARL",
+        "montant_ttc": 2976,
+        "numero_facture": "FA-2026-0509"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          2480
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 2480,
+        "total_ttc": 2976
+      },
+      "result": {
+        "somme_lignes_ht": 2480.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 496.0,
+        "ttc_attendu": 2976.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-109"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Mercier"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0509"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-109"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6723,
+        "cached_tokens": 3976,
+        "output_tokens": 245,
+        "thought_tokens": 454,
+        "cost_usd": 0.009661
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Mercier"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Messagerie Standard"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BL-2026-109"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "CAIS-BOIS"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "LOG-"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "qualité"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 7649,
+        "cached_tokens": 5450,
+        "output_tokens": 139,
+        "thought_tokens": 155,
+        "cost_usd": 0.005912
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "retour"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 8810,
+        "cached_tokens": 5600,
+        "output_tokens": 228,
+        "thought_tokens": 556,
+        "cost_usd": 0.011115
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Menuiserie Mercier SARL",
+        "justification": "Rapprochement 3 pièces conforme (BC-2026-109, BL-2026-109, FA-2026-0509 OCR) : 16 unités CAIS-BOIS à 155,00 € HT, total HT 2 480,00 €, TVA 20 % 496,00 €, TTC 2 976,00 €. SIRET 441 908 772 00014 présent, absence de doublon, calculs exacts et aucune alerte qualité.",
+        "montant_ttc": 2976,
+        "numero_facture": "FA-2026-0509",
+        "source_citee": "facture.pdf (OCR), bon_commande.json, bon_livraison.json"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0509",
+        "fournisseur": "Menuiserie Mercier SARL",
+        "montant_ttc": 2976.0,
+        "justification": "Rapprochement 3 pièces conforme (BC-2026-109, BL-2026-109, FA-2026-0509 OCR) : 16 unités CAIS-BOIS à 155,00 € HT, total HT 2 480,00 €, TVA 20 % 496,00 €, TTC 2 976,00 €. SIRET 441 908 772 00014 présent, absence de doublon, calculs exacts et aucune alerte qualité.",
+        "source_citee": "facture.pdf (OCR), bon_commande.json, bon_livraison.json",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Menuiserie Mercier SARL · FA-2026-0509 · 2976.00 EUR (source citée : facture.pdf (OCR), bon_commande.json, bon_livraison.json)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 9928,
+        "cached_tokens": 6761,
+        "output_tokens": 269,
+        "thought_tokens": 13,
+        "cost_usd": 0.007373
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0509\", \"montant_ttc\": 2976.0, \"justification\": \"Facture FA-2026-0509 (scan OCR lisible) de Menuiserie Mercier SARL entièrement conforme : SIRET 441 908 772 00014 présent, aucun doublon dans l'historique des paiements, calculs HT/TVA (20 %)/TTC exacts (2 480,00 € HT / 496,00 € TVA / 2 976,00 € TTC), rapprochement 3 pièces exact avec BC-2026-109 et BL-2026-109 (16 x CAIS-BOIS à 155,00 € HT réceptionnées conformes) et aucune alerte qualité ou litige détecté dans les e-mails ou archives. Mise en paiement soumise pour validation humaine.\", \"source_citee\": \"facture.pdf (OCR), bon_commande.json, bon_livraison.json\"}"
+    }
+  ]
+}

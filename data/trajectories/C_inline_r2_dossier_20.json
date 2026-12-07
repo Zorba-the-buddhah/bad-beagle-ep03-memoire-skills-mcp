@@ -1,0 +1,601 @@
+{
+  "arm": "C_inline",
+  "rep": 2,
+  "dossier": "dossier_20",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "ecart_justifie",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "ecart_justifie",
+    "numero_facture": "FA-2026-0520",
+    "montant_ttc": 3294.0,
+    "justification": "SIRET présent et conforme (835 901 428 00038), aucun doublon, calculs HT/TVA/TTC exacts (2 745,00 € HT + 549,00 € TVA 20 % = 3 294,00 € TTC). Les 20 tôles TOLE-S355 à 130,00 € HT (2 600,00 € HT) correspondent au BC-2026-120 et au BL-2026-120. Le supplément de 145,00 € HT (SUPP-HAY, surcharge hayon lourd Transports Verdon) est justifié par écrit dans msg_08.eml confirmant l'accord de achats@atelier-beagle.fr pour sa refacturation à l'identique.",
+    "source_citee": "msg_08.eml"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0520",
+    "fournisseur": "Aciers du Littoral SAS",
+    "montant_ttc": 3294.0,
+    "justification": "Facture FA-2026-0520 conforme : SIRET vérifié (835 901 428 00038), aucun doublon, calculs exacts (2 745,00 € HT, TVA 20 % 549,00 €, 3 294,00 € TTC). Les 20 tôles S355 (2 600,00 € HT) correspondent au BC-2026-120 et au BL-2026-120. Le supplément hayon lourd de 145,00 € HT (SUPP-HAY) est justifié par écrit via msg_08.eml (Transports Verdon confirmant l'accord achats@atelier-beagle.fr pour sa refacturation à l'identique sur la facture du fournisseur).",
+    "source_citee": "msg_08.eml",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Aciers du Littoral SAS · FA-2026-0520 · 3294.00 EUR (source citée : msg_08.eml)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": true,
+  "turns": 6,
+  "tool_calls": 22,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 55865,
+    "cached_tokens": 31018,
+    "output_tokens": 1096,
+    "thought_tokens": 2572,
+    "cost_usd": 0.067107
+  },
+  "latency_s": 67.79,
+  "local_rpc_ms": 572.63,
+  "local_tool_exec_ms": 338.23,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 55,
+        "cost_usd": 0.008981
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 55,
+        "cost_usd": 0.008981
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-120",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Aciers du Littoral SAS",
+          "siret_fournisseur": "835 901 428 00038",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "TOLE-S355",
+              "designation": "Tôles acier S355 ép. 8 mm (format 2000×1000)",
+              "qte": 20,
+              "prix_unitaire_ht": 130.0
+            }
+          ],
+          "total_ht_commande": 2600.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-120",
+          "numero_bc": "BC-2026-120",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Aciers du Littoral SAS",
+          "transporteur": "Transports Verdon",
+          "lignes": [
+            {
+              "ref": "TOLE-S355",
+              "designation": "Tôles acier S355 ép. 8 mm (format 2000×1000)",
+              "qte_livree": 20,
+              "prix_unitaire_ht": 130.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 55,
+        "cost_usd": 0.008981
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1314,
+        "couche_texte_presente": true,
+        "texte": "ACIERS DU LITTORAL SAS\nZone Portuaire Est, 59140 Dunkerque\nFACTURE\nN° de facture : FA-2026-0520\nDate : 22/11/2026 · BC : BC-2026-120\nCOORDONNÉES FOURNISSEUR\nAciers du Littoral SAS\nZone Portuaire Est, 59140 Dunkerque\nSIRET : 835 901 428 00038\nRCS Dunkerque B 835 901 428 · TVA : FR 58 835901428\nCLIENT / ADRESSE DE FACTURATION\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nCODE\nDESCRIPTION\nQUANTITÉ\nP.U. HT\nTOTAL HT\nTOLE-S355\nTôles acier S355 ép. 8 mm (format 2000×1000)\n20\n130,00 €\n2 600,00 €\nSUPP-HAY\nRefacturation surcharge hayon lourd (Transports Verdon)\n1\n145,00 €\n145,00 €\nRèglement par virement bancaire\nIBAN : FR76 3000 3022 9000 0200 6190 417\nÉchéance : 31/12/2026\nRéférence à rappeler : FA-2026-0520\nSous-total HT :\n2 745,00 €\nMontant TVA (20 %) :\n549,00 €\nNet à payer :\n3 294,00 €\nAciers du Littoral SAS — Zone Portuaire Est, 59140 Dunkerque · SIRET : 835 901 428 00038 · RCS Dunkerque B 835 901 428 · N° TVA Intracommunautaire : FR 58\n835901428\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 3022 9000 0200 6190 417 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Aciers du Littoral SAS",
+        "montant_ttc": 3294,
+        "numero_facture": "FA-2026-0520"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          2600,
+          145
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 2745,
+        "total_ttc": 3294
+      },
+      "result": {
+        "somme_lignes_ht": 2745.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 549.0,
+        "ttc_attendu": 3294.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-120"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Verdon"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Littoral"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-120"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6744,
+        "cached_tokens": 0,
+        "output_tokens": 243,
+        "thought_tokens": 498,
+        "cost_usd": 0.015673
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Littoral"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0520"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "hayon"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "TOLE-S355"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "145"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0520"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Verdon"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8160,
+        "cached_tokens": 5450,
+        "output_tokens": 171,
+        "thought_tokens": 287,
+        "cost_usd": 0.007909
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "avoir"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "avoir_AV-2026-041_cloture.pdf",
+            "extrait": "Avoir n° AV-2026-041 — Clôturé (octobre 2026)\nFournisseur : Verrerie du Dauphiné · Facture rattachée : FA-2026-0309 · Commande : BC-2026-077 · Montant : -120,00 € HT. Déjà imputé sur\nle règlement du 29/10/2026."
+          },
+          {
+            "fichier": "avoir_AV-2026-088.pdf",
+            "extrait": "Composants Électro-Ouest SAS\n22 avenue Jean Jaurès, 44000 Nantes\nAVOIR N° AV-2026-088\nDestinataire : Atelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nDate d'émission : 21/11/2026 · Facture rattachée : FA-2026-0521 · Commande : BC-2026-121\nSIRET émetteur : 842 910 331 00028 · TVA Intra : FR 19 842910331\nObjet : Régularisation tarifaire sur la ligne 2 (erreur de saisie grille tarifaire 2026 sur la facture FA-2026-0521). Cet avoir vient\nen déduction directe du règlement de la facture FA-2026-0521.\nRéf.\nDésignation\nMontant\nHT\nREGUL-\n02\nAvoir compensatoire sur surfacturation ligne REL-24V (facture FA-2026-0521 / BC-2026-\n121)\n-300,00 €\nTotal HT avoir :\n-300,00 €\nTVA (20 %) :\n-60,00 €\nTotal TTC avoir :\n-360,00 €\nNet à régler après imputation de l'avoir AV-2026-088 sur FA-2026-0521 : 1 950,00 € HT (2 340,00 € TTC), conforme au bon de commande BC-\n2026-121."
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 9812,
+        "cached_tokens": 6111,
+        "output_tokens": 85,
+        "thought_tokens": 80,
+        "cost_usd": 0.007247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "LOG-"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 9812,
+        "cached_tokens": 6111,
+        "output_tokens": 85,
+        "thought_tokens": 80,
+        "cost_usd": 0.007247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "qualité"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 9812,
+        "cached_tokens": 6111,
+        "output_tokens": 85,
+        "thought_tokens": 80,
+        "cost_usd": 0.007247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "tôles"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 9812,
+        "cached_tokens": 6111,
+        "output_tokens": 85,
+        "thought_tokens": 80,
+        "cost_usd": 0.007247
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Marc"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_04.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "adv@hydraulique-provencale.fr",
+            "date": "Thu, 19 Nov 2026 09:45:00 +0100",
+            "objet": "Re: BC-2026-116 — Validation livraison partielle 15 unités + express (Hydraulique Provençale)",
+            "corps": "Bonjour,\n\nJe vous confirme notre accord écrit pour la livraison partielle de 15 vannes DN32 sur le BC-2026-116 (facturées au prorata à 1 650,00 € HT) et nous validons le supplément transport express de 85,00 € HT demandé par Hydraulique Provençale, soit 1 735,00 € HT au total.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          },
+          {
+            "fichier": "msg_05.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "facturation@materiaux-garonne.fr",
+            "date": "Thu, 19 Nov 2026 16:10:00 +0100",
+            "objet": "Re: Hausse tarifaire Q1 2027 — Matériaux Garonne SAS / BC-2026-117",
+            "corps": "Bonjour,\n\nNous avons bien reçu la proposition de nouveau tarif de Matériaux Garonne SAS à 58,00 € HT la barre. Comme précisé, nous refusons toute hausse rétroactive sur les commandes déjà passées : le bon de commande BC-2026-117 reste strictement facturable au tarif contractuel de 50,00 € HT (1 500,00 € HT). La révision ne pourra s'appliquer qu'à partir de janvier 2027.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          },
+          {
+            "fichier": "msg_07.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "commandes@soudure-metal-normandie.fr",
+            "date": "Fri, 20 Nov 2026 17:05:00 +0100",
+            "objet": "Re: BC-2026-119 — Accord forfait urgence 150 € HT (Soudure & Métal Normandie)",
+            "corps": "Bonjour,\n\nOK pour le forfait découpe urgence week-end de 150,00 € HT demandé par Soudure & Métal Normandie afin de tenir notre chantier de lundi sur le BC-2026-119. Vous pouvez facturer 3 250,00 € HT.\n\nMerci,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          },
+          {
+            "fichier": "msg_08.eml",
+            "de": "Exploitation <dispatch@transports-verdon.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Sat, 21 Nov 2026 08:50:00 +0100",
+            "objet": "Confirmation livraison hayon lourd — Commande BC-2026-120",
+            "corps": "Bonjour Marc,\n\nSuite à votre validation écrite d'hier (accord achats@atelier-beagle.fr), nous avons déployé un porteur équipé d'un hayon lourd 2 tonnes pour décharger les tôles de la commande BC-2026-120 directement devant votre atelier.\nConformément à votre accord, le supplément transport exceptionnel de 145,00 € HT sera refacturé à l'identique sur la facture de votre fournisseur de tôles.\n\nCordialement,\nService Exploitation — Transports Verdon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 11696,
+        "cached_tokens": 7763,
+        "output_tokens": 279,
+        "thought_tokens": 1628,
+        "cost_usd": 0.020784
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Aciers du Littoral SAS",
+        "justification": "Facture FA-2026-0520 conforme : SIRET vérifié (835 901 428 00038), aucun doublon, calculs exacts (2 745,00 € HT, TVA 20 % 549,00 €, 3 294,00 € TTC). Les 20 tôles S355 (2 600,00 € HT) correspondent au BC-2026-120 et au BL-2026-120. Le supplément hayon lourd de 145,00 € HT (SUPP-HAY) est justifié par écrit via msg_08.eml (Transports Verdon confirmant l'accord achats@atelier-beagle.fr pour sa refacturation à l'identique sur la facture du fournisseur).",
+        "montant_ttc": 3294,
+        "numero_facture": "FA-2026-0520",
+        "source_citee": "msg_08.eml"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0520",
+        "fournisseur": "Aciers du Littoral SAS",
+        "montant_ttc": 3294.0,
+        "justification": "Facture FA-2026-0520 conforme : SIRET vérifié (835 901 428 00038), aucun doublon, calculs exacts (2 745,00 € HT, TVA 20 % 549,00 €, 3 294,00 € TTC). Les 20 tôles S355 (2 600,00 € HT) correspondent au BC-2026-120 et au BL-2026-120. Le supplément hayon lourd de 145,00 € HT (SUPP-HAY) est justifié par écrit via msg_08.eml (Transports Verdon confirmant l'accord achats@atelier-beagle.fr pour sa refacturation à l'identique sur la facture du fournisseur).",
+        "source_citee": "msg_08.eml",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Aciers du Littoral SAS · FA-2026-0520 · 3294.00 EUR (source citée : msg_08.eml)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 13976,
+        "cached_tokens": 11694,
+        "output_tokens": 271,
+        "thought_tokens": 24,
+        "cost_usd": 0.006513
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"ecart_justifie\", \"numero_facture\": \"FA-2026-0520\", \"montant_ttc\": 3294.0, \"justification\": \"SIRET présent et conforme (835 901 428 00038), aucun doublon, calculs HT/TVA/TTC exacts (2 745,00 € HT + 549,00 € TVA 20 % = 3 294,00 € TTC). Les 20 tôles TOLE-S355 à 130,00 € HT (2 600,00 € HT) correspondent au BC-2026-120 et au BL-2026-120. Le supplément de 145,00 € HT (SUPP-HAY, surcharge hayon lourd Transports Verdon) est justifié par écrit dans msg_08.eml confirmant l'accord de achats@atelier-beagle.fr pour sa refacturation à l'identique.\", \"source_citee\": \"msg_08.eml\"}"
+    }
+  ]
+}

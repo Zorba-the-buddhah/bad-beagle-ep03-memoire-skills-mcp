@@ -1,0 +1,361 @@
+{
+  "arm": "B_tool_search",
+  "rep": 2,
+  "dossier": "dossier_08",
+  "expected_verdict": "ECART",
+  "expected_cause": "doublon",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "doublon",
+    "numero_facture": "FA-2026-0412",
+    "montant_ttc": 2940.0,
+    "justification": "La facture FA-2026-0412 de Froid Industriel Occitanie (date 29/10/2026, montant TTC 2940,00 €) figure déjà dans l'historique des paiements comme réglée le 2026-11-02 (motif : numero_facture_identique).",
+    "source_citee": "historique_paiements.json (via verifier_doublon) et facture.pdf"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 12,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 17111,
+    "cached_tokens": 4908,
+    "output_tokens": 539,
+    "thought_tokens": 835,
+    "cost_usd": 0.028977
+  },
+  "latency_s": 21.71,
+  "local_rpc_ms": 357.15,
+  "local_tool_exec_ms": 146.41,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 68,
+        "cost_usd": 0.0024
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2610,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 36,
+        "cost_usd": 0.004537
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2610,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 36,
+        "cost_usd": 0.004537
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-108",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Froid Industriel Occitanie",
+          "siret_fournisseur": "753 204 881 00027",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "MAINT-CLIM",
+              "designation": "Maintenance préventive groupes froid atelier nord",
+              "qte": 1,
+              "prix_unitaire_ht": 1650.0
+            },
+            {
+              "ref": "FLUID-R32",
+              "designation": "Recharge fluide frigorigène et test d'étanchéité",
+              "qte": 1,
+              "prix_unitaire_ht": 800.0
+            }
+          ],
+          "total_ht_commande": 2450.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-108",
+          "numero_bc": "BC-2026-108",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Froid Industriel Occitanie",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "MAINT-CLIM",
+              "designation": "Maintenance préventive groupes froid atelier nord",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 1650.0
+            },
+            {
+              "ref": "FLUID-R32",
+              "designation": "Recharge fluide frigorigène et test d'étanchéité",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 800.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2610,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 36,
+        "cost_usd": 0.004537
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1163,
+        "couche_texte_presente": true,
+        "texte": "Froid Industriel Occitanie\nÉMETTEUR\nFroid Industriel Occitanie\n27 avenue des États-Unis, 31200 Toulouse\nSIRET : 753 204 881 00027\nTVA Intra : FR 31 753204881\nFACTURÉ À\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA Intra : FR 42 904118220\nFacture n° : FA-2026-0412\nDate : 29/10/2026\nRéf. commande : BC-2026-108\nÉchéance : 30/11/2026\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nMONTANT HT\nMAINT-CLIM\nMaintenance préventive groupes froid atelier nord\n1\n1 650,00 €\n1 650,00 €\nFLUID-R32\nRecharge fluide frigorigène et test d'étanchéité\n1\n800,00 €\n800,00 €\nTotal HT :\n2 450,00 €\nTVA (20 %) :\n490,00 €\nTotal TTC :\n2 940,00 €\n27 avenue des États-Unis, 31200 Toulouse\nFACTURE\nFroid Industriel Occitanie — 27 avenue des États-Unis, 31200 Toulouse · SIRET : 753 204 881 00027 · RCS Toulouse B 753 204 881 · N° TVA Intracommunautaire : FR\n31 753204881\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 3019 8800 0201 7742 301 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Froid Industriel Occitanie",
+        "montant_ttc": 2940,
+        "numero_facture": "FA-2026-0412"
+      },
+      "result": {
+        "doublon": true,
+        "motif": "numero_facture_identique",
+        "existant": {
+          "numero_facture": "FA-2026-0412",
+          "fournisseur": "Froid Industriel Occitanie",
+          "date_facture": "2026-10-29",
+          "date_paiement": "2026-11-02",
+          "montant_ttc": 2940.0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1650,
+          800
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 2450,
+        "total_ttc": 2940
+      },
+      "result": {
+        "somme_lignes_ht": 2450.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 490.0,
+        "ttc_attendu": 2940.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Froid Industriel Occitanie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-108"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0412"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3823,
+        "cached_tokens": 561,
+        "output_tokens": 233,
+        "thought_tokens": 265,
+        "cost_usd": 0.00867
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Froid Industriel Occitanie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4622,
+        "cached_tokens": 1774,
+        "output_tokens": 60,
+        "thought_tokens": 240,
+        "cost_usd": 0.006655
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0412"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4622,
+        "cached_tokens": 1774,
+        "output_tokens": 60,
+        "thought_tokens": 240,
+        "cost_usd": 0.006655
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-108"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4971,
+        "cached_tokens": 2573,
+        "output_tokens": 164,
+        "thought_tokens": 226,
+        "cost_usd": 0.006715
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"doublon\", \"numero_facture\": \"FA-2026-0412\", \"montant_ttc\": 2940.0, \"justification\": \"La facture FA-2026-0412 de Froid Industriel Occitanie (date 29/10/2026, montant TTC 2940,00 €) figure déjà dans l'historique des paiements comme réglée le 2026-11-02 (motif : numero_facture_identique).\", \"source_citee\": \"historique_paiements.json (via verifier_doublon) et facture.pdf\"}"
+    }
+  ]
+}

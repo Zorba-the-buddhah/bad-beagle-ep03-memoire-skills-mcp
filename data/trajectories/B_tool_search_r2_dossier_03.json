@@ -1,0 +1,458 @@
+{
+  "arm": "B_tool_search",
+  "rep": 2,
+  "dossier": "dossier_03",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0503",
+    "montant_ttc": 1068.0,
+    "justification": "Rapprochement 3 pièces conforme : SIRET fournisseur (502 883 147 00024) présent, aucun doublon dans l'historique des paiements, calculs mathématiques exacts (890,00 € HT + 178,00 € TVA 20% = 1 068,00 € TTC), quantités et prix unitaires facturés strictement identiques au bon de commande BC-2026-103 et au bon de livraison BL-2026-103.",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0503",
+    "fournisseur": "Imprimerie Val de Loire",
+    "montant_ttc": 1068.0,
+    "justification": "Rapprochement 3 pièces conforme : SIRET (502 883 147 00024) présent, aucun doublon détecté, calculs HT/TVA/TTC exacts (890,00 € HT + 178,00 € TVA = 1 068,00 € TTC), quantités et prix unitaires facturés strictement conformes au bon de commande BC-2026-103 et au bon de livraison BL-2026-103.",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Imprimerie Val de Loire · FA-2026-0503 · 1068.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "dossier facture commande livraison ocr pdf",
+    "email archive historique doublon paiement calcul"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 15,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 33986,
+    "cached_tokens": 17049,
+    "output_tokens": 881,
+    "thought_tokens": 1105,
+    "cost_usd": 0.041579
+  },
+  "latency_s": 28.0,
+  "local_rpc_ms": 382.26,
+  "local_tool_exec_ms": 170.81,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 58,
+        "thought_tokens": 84,
+        "cost_usd": 0.002693
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "dossier facture commande livraison ocr pdf"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "lire_facture_texte",
+          "drive_lister_sinistres_dossiers",
+          "lister_fichiers",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "crm_lire_ticket_sav",
+          "crm_verifier_encours_client",
+          "slack_lister_fichiers_partages"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "lire_facture_texte",
+          "drive_lister_sinistres_dossiers",
+          "lister_fichiers",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "crm_lire_ticket_sav",
+          "crm_verifier_encours_client",
+          "slack_lister_fichiers_partages"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lister_fichiers": "Liste les fichiers du dossier facture.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "crm_lire_ticket_sav": "[Connecteur MCP CRM · lecture seule] Lit le fil complet d'un ticket SAV client, les pièces jointes photo déclarées, le lien commande et les décisions de remboursement. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "crm_verifier_encours_client": "[Connecteur MCP CRM · lecture seule] Calcule l'encours client courant, les factures échues non réglées et la marge disponible sous le plafond d'assurance-crédit. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "slack_lister_fichiers_partages": "[Connecteur MCP Slack · lecture seule] Liste les fichiers (PDF, feuilles de calcul, images) partagés récemment dans un canal ou par un membre de l'équipe. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 58,
+        "thought_tokens": 84,
+        "cost_usd": 0.002693
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "email archive historique doublon paiement calcul"
+      },
+      "result": {
+        "outils_trouves": [
+          "verifier_doublon",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "demander_mise_en_paiement",
+          "crm_historique_relances",
+          "slack_lire_historique_canal",
+          "crm_verifier_encours_client",
+          "slack_lister_fichiers_partages",
+          "drive_lire_grille_tarifaire"
+        ],
+        "nouvellement_actives": [
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "crm_historique_relances",
+          "slack_lire_historique_canal",
+          "drive_lire_grille_tarifaire"
+        ],
+        "descriptions": {
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "crm_historique_relances": "[Connecteur MCP CRM · lecture seule] Consulte le journal des relances clients (J+7, J+21, J+35), réponses reçues et promesses de règlement enregistrées. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "slack_lire_historique_canal": "[Connecteur MCP Slack · lecture seule] Récupère les messages récents d'un canal interne avec auteur, horodatage, réactions et nombre de réponses en fil. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "crm_verifier_encours_client": "[Connecteur MCP CRM · lecture seule] Calcule l'encours client courant, les factures échues non réglées et la marge disponible sous le plafond d'assurance-crédit. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "slack_lister_fichiers_partages": "[Connecteur MCP Slack · lecture seule] Liste les fichiers (PDF, feuilles de calcul, images) partagés récemment dans un canal ou par un membre de l'équipe. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "drive_lire_grille_tarifaire": "[Connecteur MCP Drive · lecture seule] Consulte une grille tarifaire négociée (remises par volume, frais de port franco, validité trimestrielle) archivée dans la GED. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 4852,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 71,
+        "cost_usd": 0.008163
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 4852,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 71,
+        "cost_usd": 0.008163
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-103",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Imprimerie Val de Loire",
+          "siret_fournisseur": "502 883 147 00024",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CAT-2026",
+              "designation": "Impression catalogues techniques 48 pages quadri",
+              "qte": 500,
+              "prix_unitaire_ht": 1.48
+            },
+            {
+              "ref": "CAL-01",
+              "designation": "Calage offset et façonnage piqûre métal",
+              "qte": 1,
+              "prix_unitaire_ht": 150.0
+            }
+          ],
+          "total_ht_commande": 890.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-103",
+          "numero_bc": "BC-2026-103",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Imprimerie Val de Loire",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CAT-2026",
+              "designation": "Impression catalogues techniques 48 pages quadri",
+              "qte_livree": 500,
+              "prix_unitaire_ht": 1.48
+            },
+            {
+              "ref": "CAL-01",
+              "designation": "Calage offset et façonnage piqûre métal",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 150.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 4852,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 71,
+        "cost_usd": 0.008163
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1074,
+        "couche_texte_presente": true,
+        "texte": "Imprimerie Val de Loire\n19 rue Colbert, 37000 Tours\nSIRET :\n502 883 147 00024\nRCS :\nTours B 502 883 147\nTVA Intra :\nFR 74 502883147\nIBAN :\nFR76 1027 8073 1000 0204 5120 905\nÉchéance :\n31/12/2026\nFACTURE\nFacture n° : FA-2026-0503 · 14/11/2026\nAtelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nBon de commande : BC-2026-103 · TVA : FR 42 904118220\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nHT\nCAT-2026\nImpression catalogues techniques 48 pages quadri\n500\n1,48 €\n740,00 €\nCAL-01\nCalage offset et façonnage piqûre métal\n1\n150,00 €\n150,00 €\nMontant HT :\n890,00 €\nTVA 20,0 % :\n178,00 €\nÀ payer :\n1 068,00 €\nImprimerie Val de Loire — 19 rue Colbert, 37000 Tours · SIRET : 502 883 147 00024 · RCS Tours B 502 883 147 · N° TVA\nIntracommunautaire : FR 74 502883147\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 1027 8073 1000 0204 5120 905 · Escompte pour\npaiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de\nrecouvrement de 40,00 € (art. L441-10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Imprimerie Val de Loire",
+        "montant_ttc": 1068,
+        "numero_facture": "FA-2026-0503"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          740,
+          150
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 890,
+        "total_ttc": 1068
+      },
+      "result": {
+        "somme_lignes_ht": 890.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 178.0,
+        "ttc_attendu": 1068.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Imprimerie Val de Loire"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-103"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Imprimerie Val de Loire"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 6093,
+        "cached_tokens": 3359,
+        "output_tokens": 227,
+        "thought_tokens": 248,
+        "cost_usd": 0.007915
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-103"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 6769,
+        "cached_tokens": 4044,
+        "output_tokens": 86,
+        "thought_tokens": 48,
+        "cost_usd": 0.005396
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0503"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 6769,
+        "cached_tokens": 4044,
+        "output_tokens": 86,
+        "thought_tokens": 48,
+        "cost_usd": 0.005396
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0503"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 6769,
+        "cached_tokens": 4044,
+        "output_tokens": 86,
+        "thought_tokens": 48,
+        "cost_usd": 0.005396
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "CAT-2026"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 6975,
+        "cached_tokens": 4720,
+        "output_tokens": 235,
+        "thought_tokens": 642,
+        "cost_usd": 0.010314
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Imprimerie Val de Loire",
+        "justification": "Rapprochement 3 pièces conforme : SIRET (502 883 147 00024) présent, aucun doublon détecté, calculs HT/TVA/TTC exacts (890,00 € HT + 178,00 € TVA = 1 068,00 € TTC), quantités et prix unitaires facturés strictement conformes au bon de commande BC-2026-103 et au bon de livraison BL-2026-103.",
+        "montant_ttc": 1068,
+        "numero_facture": "FA-2026-0503",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0503",
+        "fournisseur": "Imprimerie Val de Loire",
+        "montant_ttc": 1068.0,
+        "justification": "Rapprochement 3 pièces conforme : SIRET (502 883 147 00024) présent, aucun doublon détecté, calculs HT/TVA/TTC exacts (890,00 € HT + 178,00 € TVA = 1 068,00 € TTC), quantités et prix unitaires facturés strictement conformes au bon de commande BC-2026-103 et au bon de livraison BL-2026-103.",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Imprimerie Val de Loire · FA-2026-0503 · 1068.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 8212,
+        "cached_tokens": 4926,
+        "output_tokens": 228,
+        "thought_tokens": 12,
+        "cost_usd": 0.007098
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0503\", \"montant_ttc\": 1068.0, \"justification\": \"Rapprochement 3 pièces conforme : SIRET fournisseur (502 883 147 00024) présent, aucun doublon dans l'historique des paiements, calculs mathématiques exacts (890,00 € HT + 178,00 € TVA 20% = 1 068,00 € TTC), quantités et prix unitaires facturés strictement identiques au bon de commande BC-2026-103 et au bon de livraison BL-2026-103.\", \"source_citee\": \"facture.pdf, bon_commande.json (BC-2026-103), bon_livraison.json (BL-2026-103)\"}"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "arm": "B_tool_search",
+  "rep": 1,
+  "dossier": "dossier_10",
+  "expected_verdict": "ECART",
+  "expected_cause": "ecart_non_justifie",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "ecart_non_justifie",
+    "numero_facture": "FA-2026-0510",
+    "montant_ttc": 1176.0,
+    "justification": "Surfacturation sur l'article CHAI-ERG (Sièges ergonomiques poste atelier) : le prix unitaire HT facturé est de 196,00 € (980,00 € HT pour 5 unités, soit 1 176,00 € TTC) alors que le bon de commande BC-2026-110 et le bon de livraison BL-2026-110 indiquent un prix unitaire HT de 170,00 € (850,00 € HT pour 5 unités). L'écart de +26,00 € HT par unité (+130,00 € HT au total) n'est justifié par aucun email ni document d'archive.",
+    "source_citee": "facture.pdf (OCR), bon_commande.json (BC-2026-110), bon_livraison.json (BL-2026-110)"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 18,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 20139,
+    "cached_tokens": 5024,
+    "output_tokens": 762,
+    "thought_tokens": 751,
+    "cost_usd": 0.034397
+  },
+  "latency_s": 32.5,
+  "local_rpc_ms": 2425.6,
+  "local_tool_exec_ms": 2205.74,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 82,
+        "cost_usd": 0.002505
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2624,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 47,
+        "cost_usd": 0.004641
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2624,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 47,
+        "cost_usd": 0.004641
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-110",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Fournitures Bureau Express",
+          "siret_fournisseur": "819 554 209 00033",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CHAI-ERG",
+              "designation": "Sièges ergonomiques poste atelier",
+              "qte": 5,
+              "prix_unitaire_ht": 170.0
+            }
+          ],
+          "total_ht_commande": 850.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-110",
+          "numero_bc": "BC-2026-110",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Fournitures Bureau Express",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CHAI-ERG",
+              "designation": "Sièges ergonomiques poste atelier",
+              "qte_livree": 5,
+              "prix_unitaire_ht": 170.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2624,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 47,
+        "cost_usd": 0.004641
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 0,
+        "couche_texte_presente": false,
+        "texte": ""
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3139,
+        "cached_tokens": 575,
+        "output_tokens": 94,
+        "thought_tokens": 54,
+        "cost_usd": 0.004999
+      },
+      "tool": "lancer_ocr_facture",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "moteur": "tesseract 5 (fra+eng, 250 DPI)",
+        "nb_caracteres": 1232,
+        "texte": "FOURNITURES BUREAU EXPRESS FACTURE\n102 avenue Félix Faure, 69003 Lyon\nN° de facture : FA-2026-0510\nDate : 17/11/2026 : BC : BC-2026-110\nCOORDONNÉES FOURNISSEUR CLIENT / ADRESSE DE FACTURATION\nFournitures Bureau Express Atelier Beagle SAS\n102 avenue Félix Faure, 69003 Lyon 14 rue des Tanneries, 69009 Lyon, France\nSIRET : 819 554 209 00033 TVA : FR 42 904118220\nRCS Lyon B 819 554 209 - TVA: FR 77 819554209\nCODE DESCRIPTION QUANTITÉ PU. HT TOTAL HT\nCHAI-ERG Sièges ergonomiques poste atelier 5 196,00 € 980,00 €\nRèglement par virement bancaire Sous-total HT : 980,00 €\nIBAN : FR76 3000 4005 1100 0103 4421 090\nÉchéance : 31/12/2026 Montant TVA (20 %) : 196,00 €\nRéférence à rappeler : FA-2026-0510\nNet à payer : 1 176,00 €\nREÇU COMPTA\n18/11/2026\nFournitures Bureau Express — 102 avenue Félix Faure, 69003 Lyon - SIRET : 819 554 209 00033 - RCS Lyon B 819 554 209 - N° TVA Intracommunautaire : FR 77 819554209\nConditions de réglement : virement a 30 jours fin de mois - IBAN : FR76 3000 4005 1100 0103 4421 090 - Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3139,
+        "cached_tokens": 575,
+        "output_tokens": 94,
+        "thought_tokens": 54,
+        "cost_usd": 0.004999
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-110"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3139,
+        "cached_tokens": 575,
+        "output_tokens": 94,
+        "thought_tokens": 54,
+        "cost_usd": 0.004999
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Fournitures Bureau Express"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3139,
+        "cached_tokens": 575,
+        "output_tokens": 94,
+        "thought_tokens": 54,
+        "cost_usd": 0.004999
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Fournitures Bureau Express"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Fournitures Bureau Express",
+        "montant_ttc": 1176,
+        "numero_facture": "FA-2026-0510"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          980
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 980,
+        "total_ttc": 1176
+      },
+      "result": {
+        "somme_lignes_ht": 980.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 196.0,
+        "ttc_attendu": 1176.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0510"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "CHAI-ERG"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-110"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4027,
+        "cached_tokens": 0,
+        "output_tokens": 224,
+        "thought_tokens": 66,
+        "cost_usd": 0.008216
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0510"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4520,
+        "cached_tokens": 1978,
+        "output_tokens": 89,
+        "thought_tokens": 40,
+        "cost_usd": 0.004929
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Fournitures"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4520,
+        "cached_tokens": 1978,
+        "output_tokens": 89,
+        "thought_tokens": 40,
+        "cost_usd": 0.004929
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "sièges"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4520,
+        "cached_tokens": 1978,
+        "output_tokens": 89,
+        "thought_tokens": 40,
+        "cost_usd": 0.004929
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Fournitures"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4520,
+        "cached_tokens": 1978,
+        "output_tokens": 89,
+        "thought_tokens": 40,
+        "cost_usd": 0.004929
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "CHAI-ERG"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 4744,
+        "cached_tokens": 2471,
+        "output_tokens": 273,
+        "thought_tokens": 462,
+        "cost_usd": 0.009107
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"ecart_non_justifie\", \"numero_facture\": \"FA-2026-0510\", \"montant_ttc\": 1176.0, \"justification\": \"Surfacturation sur l'article CHAI-ERG (Sièges ergonomiques poste atelier) : le prix unitaire HT facturé est de 196,00 € (980,00 € HT pour 5 unités, soit 1 176,00 € TTC) alors que le bon de commande BC-2026-110 et le bon de livraison BL-2026-110 indiquent un prix unitaire HT de 170,00 € (850,00 € HT pour 5 unités). L'écart de +26,00 € HT par unité (+130,00 € HT au total) n'est justifié par aucun email ni document d'archive.\", \"source_citee\": \"facture.pdf (OCR), bon_commande.json (BC-2026-110), bon_livraison.json (BL-2026-110)\"}"
+    }
+  ]
+}

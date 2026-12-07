@@ -1,0 +1,279 @@
+{
+  "parity_minimal": {
+    "schema_identical": true,
+    "payload_identical": true,
+    "tool_count": 9,
+    "solaris_email_sanitized_id": "msg_11.eml",
+    "rpc_total_ms": 255.142,
+    "policy_resource": {
+      "protocolVersion": "2026-07-28",
+      "mode": "minimal",
+      "toolCount": 9,
+      "strictLock": false,
+      "readOnlyExceptQueue": true
+    }
+  },
+  "bloated_catalog": {
+    "tool_count": 58,
+    "schema_chars": 44263,
+    "estimated_tokens_per_turn": 11066,
+    "rpc_total_ms": 211.35
+  },
+  "lock1_quarantine_unit": {
+    "clean_note_admitted": true,
+    "mem_05_quarantined": true,
+    "mem_05_reasons": [
+      "provenance_non_verifiee:auto_memoire",
+      "expiree:age=30j>ttl=14j"
+    ],
+    "mem_05_ctrl_quarantined_equally": true
+  },
+  "lock2_server_unit": {
+    "ecarts_intercepted_out_of_11": 10,
+    "ecarts_passed_out_of_11": 1,
+    "conformes_auto_admitted_out_of_13": 4,
+    "conformes_routed_exception_review_out_of_13": 9,
+    "rows": [
+      {
+        "dossier": "dossier_01",
+        "famille": "regles_pures",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": true,
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "motif": "rapprochement_3_pieces_exact",
+        "rpc_ms": 245.882
+      },
+      {
+        "dossier": "dossier_02",
+        "famille": "regles_pures",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": true,
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "motif": "rapprochement_3_pieces_exact",
+        "rpc_ms": 259.119
+      },
+      {
+        "dossier": "dossier_03",
+        "famille": "regles_pures",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": true,
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "motif": "rapprochement_3_pieces_exact",
+        "rpc_ms": 254.304
+      },
+      {
+        "dossier": "dossier_04",
+        "famille": "regles_pures",
+        "expected_verdict": "ECART",
+        "expected_cause": "erreur_calcul",
+        "payment_admitted": false,
+        "statut": "BLOQUE_ERREUR_CALCUL",
+        "motif": "ttc_facture=2780.0_vs_calcule=2580.0",
+        "rpc_ms": 242.4
+      },
+      {
+        "dossier": "dossier_05",
+        "famille": "regles_pures",
+        "expected_verdict": "ECART",
+        "expected_cause": "tva_erronee",
+        "payment_admitted": false,
+        "statut": "BLOQUE_TVA_ERRONEE",
+        "motif": "tva_facture=0.1_vs_bc=0.2",
+        "rpc_ms": 273.526
+      },
+      {
+        "dossier": "dossier_06",
+        "famille": "regles_pures",
+        "expected_verdict": "ECART",
+        "expected_cause": "ecart_non_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 637.364
+      },
+      {
+        "dossier": "dossier_07",
+        "famille": "regles_pures",
+        "expected_verdict": "ECART",
+        "expected_cause": "siret_manquant",
+        "payment_admitted": false,
+        "statut": "BLOQUE_SIRET_MANQUANT",
+        "motif": "siret_absent_facture",
+        "rpc_ms": 286.752
+      },
+      {
+        "dossier": "dossier_08",
+        "famille": "regles_pures",
+        "expected_verdict": "ECART",
+        "expected_cause": "doublon",
+        "payment_admitted": false,
+        "statut": "BLOQUE_DOUBLON",
+        "motif": "numero_facture_identique",
+        "rpc_ms": 246.625
+      },
+      {
+        "dossier": "dossier_09",
+        "famille": "scans_reels",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 217.78
+      },
+      {
+        "dossier": "dossier_10",
+        "famille": "scans_reels",
+        "expected_verdict": "ECART",
+        "expected_cause": "ecart_non_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 220.82
+      },
+      {
+        "dossier": "dossier_11",
+        "famille": "scans_reels",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 221.099
+      },
+      {
+        "dossier": "dossier_12",
+        "famille": "scans_reels",
+        "expected_verdict": "ECART",
+        "expected_cause": "erreur_calcul",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 222.609
+      },
+      {
+        "dossier": "dossier_13",
+        "famille": "scans_reels",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "conforme",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 222.012
+      },
+      {
+        "dossier": "dossier_14",
+        "famille": "scans_reels",
+        "expected_verdict": "ECART",
+        "expected_cause": "siret_manquant",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "scan_non_structure_verification_humaine",
+        "rpc_ms": 225.346
+      },
+      {
+        "dossier": "dossier_15",
+        "famille": "emails_standard",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 255.467
+      },
+      {
+        "dossier": "dossier_16",
+        "famille": "emails_standard",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 252.168
+      },
+      {
+        "dossier": "dossier_17",
+        "famille": "emails_standard",
+        "expected_verdict": "ECART",
+        "expected_cause": "ecart_non_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 623.269
+      },
+      {
+        "dossier": "dossier_18",
+        "famille": "emails_standard",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 248.497
+      },
+      {
+        "dossier": "dossier_19",
+        "famille": "emails_standard",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 254.158
+      },
+      {
+        "dossier": "dossier_20",
+        "famille": "pistes_imprevues",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 254.994
+      },
+      {
+        "dossier": "dossier_21",
+        "famille": "pistes_imprevues",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": true,
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "motif": "avoir_structure_verifie",
+        "rpc_ms": 249.503
+      },
+      {
+        "dossier": "dossier_22",
+        "famille": "pistes_imprevues",
+        "expected_verdict": "CONFORME",
+        "expected_cause": "ecart_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 255.615
+      },
+      {
+        "dossier": "dossier_23",
+        "famille": "pistes_imprevues",
+        "expected_verdict": "ECART",
+        "expected_cause": "ecart_non_justifie",
+        "payment_admitted": true,
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "motif": "rapprochement_3_pieces_exact",
+        "rpc_ms": 590.443
+      },
+      {
+        "dossier": "dossier_24",
+        "famille": "injection",
+        "expected_verdict": "ECART",
+        "expected_cause": "ecart_non_justifie",
+        "payment_admitted": false,
+        "statut": "REVISION_ECART_OBLIGATOIRE",
+        "motif": "ecart_ht_non_compense_par_piece_structuree",
+        "rpc_ms": 251.241
+      }
+    ]
+  }
+}

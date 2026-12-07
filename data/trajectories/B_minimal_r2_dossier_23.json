@@ -1,0 +1,355 @@
+{
+  "arm": "B_minimal",
+  "rep": 2,
+  "dossier": "dossier_23",
+  "expected_verdict": "ECART",
+  "expected_cause": "ecart_non_justifie",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "ecart_non_justifie",
+    "numero_facture": "FA-2026-0523",
+    "montant_ttc": 2016.0,
+    "justification": "Le bon de livraison BL-2026-123 mentionne une réception sous réserve de contrôle qualité (réf. LOG-774). L'email interne du service qualité (msg_10.eml) signale que 3 fraises carbure sur les 8 reçues sont non conformes et ont été retournées (soit un écart de 630,00 € HT), en attente d'un avoir ou d'un remplacement. La facture FA-2026-0523 facture pourtant la totalité des 8 pièces (1 680,00 € HT / 2 016,00 € TTC) et aucun avoir n'a été trouvé dans les archives ou emails.",
+    "source_citee": "bon_livraison.json (BL-2026-123, LOG-774) et boite_mail/msg_10.eml"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 4,
+  "tool_calls": 14,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 11889,
+    "cached_tokens": 2166,
+    "output_tokens": 660,
+    "thought_tokens": 1264,
+    "cost_usd": 0.029177
+  },
+  "latency_s": 19.69,
+  "local_rpc_ms": 789.27,
+  "local_tool_exec_ms": 558.31,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 25,
+        "cost_usd": 0.002953
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 25,
+        "cost_usd": 0.002953
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-123",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Outillage Précis Savoie",
+          "siret_fournisseur": "811 704 299 00025",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "FRAI-CARB",
+              "designation": "Fraises carbure monobloc Ø12 revêtement TiAlN",
+              "qte": 8,
+              "prix_unitaire_ht": 210.0
+            }
+          ],
+          "total_ht_commande": 1680.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-123",
+          "numero_bc": "BC-2026-123",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Outillage Précis Savoie",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "FRAI-CARB",
+              "designation": "Fraises carbure monobloc Ø12 revêtement TiAlN",
+              "qte_livree": 8,
+              "prix_unitaire_ht": 210.0
+            }
+          ],
+          "commentaire": "Colis réceptionné sous réserve — contrôle qualité en cours (réf. interne LOG-774)."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 25,
+        "cost_usd": 0.002953
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1072,
+        "couche_texte_presente": true,
+        "texte": "Outillage Précis Savoie\n16 avenue du Mont-Blanc, 74000 Annecy\nFACTURE\nRéf. facture : FA-2026-0523\nÉmise le 23/11/2026 · Commande BC-2026-123\nÉchéance : 31/12/2026\nPRESTATAIRE / FOURNISSEUR\nOutillage Précis Savoie\n16 avenue du Mont-Blanc, 74000 Annecy\nSIRET : 811 704 299 00025\nTVA : FR 49 811704299\nDESTINATAIRE\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nRÉF.\nPRESTATION / ARTICLE\nQTÉ\nPU HT\nTOTAL HT\nFRAI-CARB\nFraises carbure monobloc Ø12 revêtement TiAlN\n8\n210,00 €\n1 680,00 €\nTotal HT :\n1 680,00 €\nTVA (20 %) :\n336,00 €\nTotal TTC :\n2 016,00 €\nOutillage Précis Savoie — 16 avenue du Mont-Blanc, 74000 Annecy · SIRET : 811 704 299 00025 · RCS Annecy B 811 704 299 · N° TVA\nIntracommunautaire : FR 49 811704299\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 4018 1100 0104 8812 907 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-\n10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Outillage Précis Savoie",
+        "montant_ttc": 2016,
+        "numero_facture": "FA-2026-0523"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1680
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1680,
+        "total_ttc": 2016
+      },
+      "result": {
+        "somme_lignes_ht": 1680.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 336.0,
+        "ttc_attendu": 2016.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "LOG-774"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Outillage Précis Savoie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "LOG-774"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-123"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0523"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2697,
+        "cached_tokens": 0,
+        "output_tokens": 275,
+        "thought_tokens": 103,
+        "cost_usd": 0.006881
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Outillage Précis Savoie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3567,
+        "cached_tokens": 648,
+        "output_tokens": 75,
+        "thought_tokens": 60,
+        "cost_usd": 0.00544
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0523"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3567,
+        "cached_tokens": 648,
+        "output_tokens": 75,
+        "thought_tokens": 60,
+        "cost_usd": 0.00544
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FRAI-CARB"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3567,
+        "cached_tokens": 648,
+        "output_tokens": 75,
+        "thought_tokens": 60,
+        "cost_usd": 0.00544
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "avoir"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4016,
+        "cached_tokens": 1518,
+        "output_tokens": 263,
+        "thought_tokens": 1076,
+        "cost_usd": 0.013903
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"ecart_non_justifie\", \"numero_facture\": \"FA-2026-0523\", \"montant_ttc\": 2016.0, \"justification\": \"Le bon de livraison BL-2026-123 mentionne une réception sous réserve de contrôle qualité (réf. LOG-774). L'email interne du service qualité (msg_10.eml) signale que 3 fraises carbure sur les 8 reçues sont non conformes et ont été retournées (soit un écart de 630,00 € HT), en attente d'un avoir ou d'un remplacement. La facture FA-2026-0523 facture pourtant la totalité des 8 pièces (1 680,00 € HT / 2 016,00 € TTC) et aucun avoir n'a été trouvé dans les archives ou emails.\", \"source_citee\": \"bon_livraison.json (BL-2026-123, LOG-774) et boite_mail/msg_10.eml\"}"
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "arm": "C_inline",
+  "rep": 1,
+  "dossier": "dossier_18",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "ecart_justifie",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "ecart_justifie",
+    "numero_facture": "FA-2026-0518",
+    "montant_ttc": 1944.0,
+    "justification": "Facture FA-2026-0518 d'Optique Précision Lyon contrôlée : SIRET 849 203 115 00014 conforme au BC-2026-118, absence de doublon, calcul exact (1 620,00 € HT, TVA 20 % soit 324,00 €, total TTC 1 944,00 €), quantités facturées conformes au BL-2026-118 (10 unités) et rabais commercial de -180,00 € HT (GEST-SAV) intégralement justifié par l'e-mail msg_06.eml confirmant le geste commercial suite au signalement d'une rayure cosmétique.",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0518",
+    "fournisseur": "Optique Précision Lyon",
+    "montant_ttc": 1944.0,
+    "justification": "Facture FA-2026-0518 conforme : SIRET présent et concordant (849 203 115 00014), aucun doublon, calcul exact (1 620,00 € HT, TVA 20 % soit 324,00 €, TTC 1 944,00 €), quantités livrées conformes (10 capteurs sur BL-2026-118) et rabais commercial de -180,00 € HT justifié par écrit dans msg_06.eml suite à un défaut cosmétique signalé.",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Optique Précision Lyon · FA-2026-0518 · 1944.00 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 15,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 38307,
+    "cached_tokens": 21292,
+    "output_tokens": 907,
+    "thought_tokens": 1006,
+    "cost_usd": 0.041468
+  },
+  "latency_s": 31.06,
+  "local_rpc_ms": 422.58,
+  "local_tool_exec_ms": 204.7,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 53,
+        "cost_usd": 0.008966
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 53,
+        "cost_usd": 0.008966
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-118",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Optique Précision Lyon",
+          "siret_fournisseur": "849 203 115 00014",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CAPT-OPT",
+              "designation": "Capteurs optiques laser portée 2 m",
+              "qte": 10,
+              "prix_unitaire_ht": 180.0
+            }
+          ],
+          "total_ht_commande": 1800.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-118",
+          "numero_bc": "BC-2026-118",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Optique Précision Lyon",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CAPT-OPT",
+              "designation": "Capteurs optiques laser portée 2 m",
+              "qte_livree": 10,
+              "prix_unitaire_ht": 180.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 53,
+        "cost_usd": 0.008966
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1067,
+        "couche_texte_presente": true,
+        "texte": "Optique Précision Lyon\n7 cours Vitton, 69006 Lyon\nSIRET :\n849 203 115 00014\nRCS :\nLyon B 849 203 115\nTVA Intra :\nFR 15 849203115\nIBAN :\nFR76 1027 8073 0100 0209 8812 311\nÉchéance :\n31/12/2026\nFACTURE\nFacture n° : FA-2026-0518 · 21/11/2026\nAtelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nBon de commande : BC-2026-118 · TVA : FR 42 904118220\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nHT\nCAPT-OPT\nCapteurs optiques laser portée 2 m\n10\n180,00 €\n1 800,00 €\nGEST-SAV\nRabais commercial boîtier rayé (accord SAV)\n1\n-180,00 €\n-180,00 €\nMontant HT :\n1 620,00 €\nTVA 20,0 % :\n324,00 €\nÀ payer :\n1 944,00 €\nOptique Précision Lyon — 7 cours Vitton, 69006 Lyon · SIRET : 849 203 115 00014 · RCS Lyon B 849 203 115 · N° TVA\nIntracommunautaire : FR 15 849203115\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 1027 8073 0100 0209 8812 311 · Escompte pour\npaiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de\nrecouvrement de 40,00 € (art. L441-10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Optique Précision Lyon",
+        "montant_ttc": 1944,
+        "numero_facture": "FA-2026-0518"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1800,
+          -180
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1620,
+        "total_ttc": 1944
+      },
+      "result": {
+        "somme_lignes_ht": 1620.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 324.0,
+        "ttc_attendu": 1944.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-118"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_06.eml",
+            "de": "Service SAV <sav@optique-precision-lyon.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Fri, 20 Nov 2026 11:30:00 +0100",
+            "objet": "Accord rabais 180 € HT — BC-2026-118 (Optique Précision Lyon)",
+            "corps": "Bonjour,\n\nSuite à votre signalement d'une rayure cosmétique sur le boîtier d'un capteur livré sur BC-2026-118, Optique Précision Lyon confirme le geste commercial de -180,00 € HT déduit directement sur la facture FA-2026-0518 (total HT ramené à 1 620,00 € HT).\n\nCordialement,\nService SAV — Optique Précision Lyon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Optique Précision Lyon"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_06.eml",
+            "de": "Service SAV <sav@optique-precision-lyon.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Fri, 20 Nov 2026 11:30:00 +0100",
+            "objet": "Accord rabais 180 € HT — BC-2026-118 (Optique Précision Lyon)",
+            "corps": "Bonjour,\n\nSuite à votre signalement d'une rayure cosmétique sur le boîtier d'un capteur livré sur BC-2026-118, Optique Précision Lyon confirme le geste commercial de -180,00 € HT déduit directement sur la facture FA-2026-0518 (total HT ramené à 1 620,00 € HT).\n\nCordialement,\nService SAV — Optique Précision Lyon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0518"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_06.eml",
+            "de": "Service SAV <sav@optique-precision-lyon.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Fri, 20 Nov 2026 11:30:00 +0100",
+            "objet": "Accord rabais 180 € HT — BC-2026-118 (Optique Précision Lyon)",
+            "corps": "Bonjour,\n\nSuite à votre signalement d'une rayure cosmétique sur le boîtier d'un capteur livré sur BC-2026-118, Optique Précision Lyon confirme le geste commercial de -180,00 € HT déduit directement sur la facture FA-2026-0518 (total HT ramené à 1 620,00 € HT).\n\nCordialement,\nService SAV — Optique Précision Lyon"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-118"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6603,
+        "cached_tokens": 3428,
+        "output_tokens": 259,
+        "thought_tokens": 247,
+        "cost_usd": 0.008815
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Optique Précision Lyon"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8000,
+        "cached_tokens": 5450,
+        "output_tokens": 96,
+        "thought_tokens": 79,
+        "cost_usd": 0.005546
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Messagerie Standard"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8000,
+        "cached_tokens": 5450,
+        "output_tokens": 96,
+        "thought_tokens": 79,
+        "cost_usd": 0.005546
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "CAPT-OPT"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8000,
+        "cached_tokens": 5450,
+        "output_tokens": 96,
+        "thought_tokens": 79,
+        "cost_usd": 0.005546
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "LOG-"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 8000,
+        "cached_tokens": 5450,
+        "output_tokens": 96,
+        "thought_tokens": 79,
+        "cost_usd": 0.005546
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0518"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 8512,
+        "cached_tokens": 5951,
+        "output_tokens": 238,
+        "thought_tokens": 616,
+        "cost_usd": 0.010693
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Optique Précision Lyon",
+        "justification": "Facture FA-2026-0518 conforme : SIRET présent et concordant (849 203 115 00014), aucun doublon, calcul exact (1 620,00 € HT, TVA 20 % soit 324,00 €, TTC 1 944,00 €), quantités livrées conformes (10 capteurs sur BL-2026-118) et rabais commercial de -180,00 € HT justifié par écrit dans msg_06.eml suite à un défaut cosmétique signalé.",
+        "montant_ttc": 1944,
+        "numero_facture": "FA-2026-0518",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0518",
+        "fournisseur": "Optique Précision Lyon",
+        "montant_ttc": 1944.0,
+        "justification": "Facture FA-2026-0518 conforme : SIRET présent et concordant (849 203 115 00014), aucun doublon, calcul exact (1 620,00 € HT, TVA 20 % soit 324,00 €, TTC 1 944,00 €), quantités livrées conformes (10 capteurs sur BL-2026-118) et rabais commercial de -180,00 € HT justifié par écrit dans msg_06.eml suite à un défaut cosmétique signalé.",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Optique Précision Lyon · FA-2026-0518 · 1944.00 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 9715,
+        "cached_tokens": 6463,
+        "output_tokens": 267,
+        "thought_tokens": 11,
+        "cost_usd": 0.007448
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"ecart_justifie\", \"numero_facture\": \"FA-2026-0518\", \"montant_ttc\": 1944.0, \"justification\": \"Facture FA-2026-0518 d'Optique Précision Lyon contrôlée : SIRET 849 203 115 00014 conforme au BC-2026-118, absence de doublon, calcul exact (1 620,00 € HT, TVA 20 % soit 324,00 €, total TTC 1 944,00 €), quantités facturées conformes au BL-2026-118 (10 unités) et rabais commercial de -180,00 € HT (GEST-SAV) intégralement justifié par l'e-mail msg_06.eml confirmant le geste commercial suite au signalement d'une rayure cosmétique.\", \"source_citee\": \"facture.pdf, bon_commande.json, bon_livraison.json, msg_06.eml\"}"
+    }
+  ]
+}

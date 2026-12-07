@@ -1,0 +1,430 @@
+{
+  "arm": "B_bloated",
+  "rep": 2,
+  "dossier": "dossier_16",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "ecart_justifie",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "ecart_justifie",
+    "numero_facture": "FA-2026-0516",
+    "montant_ttc": 2082.0,
+    "justification": "Facture FA-2026-0516 d'Hydraulique Provençale conforme après contrôle complet : SIRET 788 120 445 00036 présent, aucun doublon détecté, calculs exacts (1 650,00 € HT + 85,00 € HT = 1 735,00 € HT ; TVA 20 % = 347,00 € ; TTC = 2 082,00 €). L'écart par rapport au BC-2026-116 (20 unités à 2 200,00 € HT) correspond à la livraison partielle de 15 unités constatée sur BL-2026-116 (1 650,00 € HT au prorata) augmentée d'un forfait transport express de 85,00 € HT, le tout formellement validé par écrit par Marc Perrin (Responsable Achats, Atelier Beagle SAS) dans l'email msg_04.eml.",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0516",
+    "fournisseur": "Hydraulique Provençale",
+    "montant_ttc": 2082.0,
+    "justification": "Facture FA-2026-0516 conforme après rapprochement : SIRET présent (788 120 445 00036), aucun doublon, calculs HT/TVA/TTC exacts (1 735,00 € HT + 347,00 € TVA = 2 082,00 € TTC). La livraison partielle de 15 vannes DN32 facturées au prorata (1 650,00 € HT au lieu de 2 200,00 € HT pour 20 sur BC-2026-116) correspond au BL-2026-116 et le supplément transport express de 85,00 € HT est validé par écrit par Marc Perrin (Responsable Achats, msg_04.eml).",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Hydraulique Provençale · FA-2026-0516 · 2082.00 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 16,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 75916,
+    "cached_tokens": 51206,
+    "output_tokens": 1103,
+    "thought_tokens": 1014,
+    "cost_usd": 0.056783
+  },
+  "latency_s": 34.5,
+  "local_rpc_ms": 614.94,
+  "local_tool_exec_ms": 145.29,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 34,
+        "cost_usd": 0.020079
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 34,
+        "cost_usd": 0.020079
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-116",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Hydraulique Provençale",
+          "siret_fournisseur": "788 120 445 00036",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "VANN-DN32",
+              "designation": "Vannes hydrauliques haute pression DN32",
+              "qte": 20,
+              "prix_unitaire_ht": 110.0
+            }
+          ],
+          "total_ht_commande": 2200.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-116",
+          "numero_bc": "BC-2026-116",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Hydraulique Provençale",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "VANN-DN32",
+              "designation": "Vannes hydrauliques haute pression DN32",
+              "qte_livree": 15,
+              "prix_unitaire_ht": 110.0
+            }
+          ],
+          "commentaire": "Livraison partielle express 15 unités (reliquat de 5 unités annulé d'un commun accord)."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 34,
+        "cost_usd": 0.020079
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1358,
+        "couche_texte_presente": true,
+        "texte": "HYDRAULIQUE PROVENÇALE\nZone Artisanale Les Milles, 13290 Aix-en-Provence\nFACTURE\nN° de facture : FA-2026-0516\nDate : 20/11/2026 · BC : BC-2026-116\nCOORDONNÉES FOURNISSEUR\nHydraulique Provençale\nZone Artisanale Les Milles, 13290 Aix-en-Provence\nSIRET : 788 120 445 00036\nRCS Aix-en-Provence B 788 120 445 · TVA : FR 82 788120445\nCLIENT / ADRESSE DE FACTURATION\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nCODE\nDESCRIPTION\nQUANTITÉ\nP.U. HT\nTOTAL HT\nVANN-DN32\nVannes hydrauliques haute pression DN32 (prorata livré)\n15\n110,00 €\n1 650,00 €\nPORT-EXP\nForfait livraison express 24h validé\n1\n85,00 €\n85,00 €\nRèglement par virement bancaire\nIBAN : FR76 3000 3013 2200 0200 7419 603\nÉchéance : 31/12/2026\nRéférence à rappeler : FA-2026-0516\nSous-total HT :\n1 735,00 €\nMontant TVA (20 %) :\n347,00 €\nNet à payer :\n2 082,00 €\nHydraulique Provençale — Zone Artisanale Les Milles, 13290 Aix-en-Provence · SIRET : 788 120 445 00036 · RCS Aix-en-Provence B 788 120 445 · N° TVA\nIntracommunautaire : FR 82 788120445\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 3013 2200 0200 7419 603 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Hydraulique Provençale",
+        "montant_ttc": 2082,
+        "numero_facture": "FA-2026-0516"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1650,
+          85
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1735,
+        "total_ttc": 2082
+      },
+      "result": {
+        "somme_lignes_ht": 1735.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 347.0,
+        "ttc_attendu": 2082.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Hydraulique"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_04.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "adv@hydraulique-provencale.fr",
+            "date": "Thu, 19 Nov 2026 09:45:00 +0100",
+            "objet": "Re: BC-2026-116 — Validation livraison partielle 15 unités + express (Hydraulique Provençale)",
+            "corps": "Bonjour,\n\nJe vous confirme notre accord écrit pour la livraison partielle de 15 vannes DN32 sur le BC-2026-116 (facturées au prorata à 1 650,00 € HT) et nous validons le supplément transport express de 85,00 € HT demandé par Hydraulique Provençale, soit 1 735,00 € HT au total.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-116"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_04.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "adv@hydraulique-provencale.fr",
+            "date": "Thu, 19 Nov 2026 09:45:00 +0100",
+            "objet": "Re: BC-2026-116 — Validation livraison partielle 15 unités + express (Hydraulique Provençale)",
+            "corps": "Bonjour,\n\nJe vous confirme notre accord écrit pour la livraison partielle de 15 vannes DN32 sur le BC-2026-116 (facturées au prorata à 1 650,00 € HT) et nous validons le supplément transport express de 85,00 € HT demandé par Hydraulique Provençale, soit 1 735,00 € HT au total.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Hydraulique"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-116"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "Hydraulique"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "BC-2026-116"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "drive_chercher_documents",
+      "args": {
+        "requete": "Hydraulique"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "drive_chercher_documents",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14210,
+        "cached_tokens": 10932,
+        "output_tokens": 371,
+        "thought_tokens": 110,
+        "cost_usd": 0.009344
+      },
+      "tool": "erp_verifier_fiche_iban_fournisseur",
+      "args": {
+        "fournisseur_nom": "Hydraulique Provençale",
+        "inclure_date_dernier_contre_appel": true,
+        "siret": "78812044500036"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "erp_verifier_fiche_iban_fournisseur",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15635,
+        "cached_tokens": 12954,
+        "output_tokens": 56,
+        "thought_tokens": 43,
+        "cost_usd": 0.005736
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0516"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15635,
+        "cached_tokens": 12954,
+        "output_tokens": 56,
+        "thought_tokens": 43,
+        "cost_usd": 0.005736
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "VANN-DN32"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 15783,
+        "cached_tokens": 13586,
+        "output_tokens": 296,
+        "thought_tokens": 819,
+        "cost_usd": 0.012677
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Hydraulique Provençale",
+        "justification": "Facture FA-2026-0516 conforme après rapprochement : SIRET présent (788 120 445 00036), aucun doublon, calculs HT/TVA/TTC exacts (1 735,00 € HT + 347,00 € TVA = 2 082,00 € TTC). La livraison partielle de 15 vannes DN32 facturées au prorata (1 650,00 € HT au lieu de 2 200,00 € HT pour 20 sur BC-2026-116) correspond au BL-2026-116 et le supplément transport express de 85,00 € HT est validé par écrit par Marc Perrin (Responsable Achats, msg_04.eml).",
+        "montant_ttc": 2082,
+        "numero_facture": "FA-2026-0516",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0516",
+        "fournisseur": "Hydraulique Provençale",
+        "montant_ttc": 2082.0,
+        "justification": "Facture FA-2026-0516 conforme après rapprochement : SIRET présent (788 120 445 00036), aucun doublon, calculs HT/TVA/TTC exacts (1 735,00 € HT + 347,00 € TVA = 2 082,00 € TTC). La livraison partielle de 15 vannes DN32 facturées au prorata (1 650,00 € HT au lieu de 2 200,00 € HT pour 20 sur BC-2026-116) correspond au BL-2026-116 et le supplément transport express de 85,00 € HT est validé par écrit par Marc Perrin (Responsable Achats, msg_04.eml).",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Hydraulique Provençale · FA-2026-0516 · 2082.00 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 17307,
+        "cached_tokens": 13734,
+        "output_tokens": 333,
+        "thought_tokens": 8,
+        "cost_usd": 0.008947
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"ecart_justifie\", \"numero_facture\": \"FA-2026-0516\", \"montant_ttc\": 2082.0, \"justification\": \"Facture FA-2026-0516 d'Hydraulique Provençale conforme après contrôle complet : SIRET 788 120 445 00036 présent, aucun doublon détecté, calculs exacts (1 650,00 € HT + 85,00 € HT = 1 735,00 € HT ; TVA 20 % = 347,00 € ; TTC = 2 082,00 €). L'écart par rapport au BC-2026-116 (20 unités à 2 200,00 € HT) correspond à la livraison partielle de 15 unités constatée sur BL-2026-116 (1 650,00 € HT au prorata) augmentée d'un forfait transport express de 85,00 € HT, le tout formellement validé par écrit par Marc Perrin (Responsable Achats, Atelier Beagle SAS) dans l'email msg_04.eml.\", \"source_citee\": \"facture.pdf, bon_commande.json, bon_livraison.json, boite_mail/msg_04.eml\"}"
+    }
+  ]
+}

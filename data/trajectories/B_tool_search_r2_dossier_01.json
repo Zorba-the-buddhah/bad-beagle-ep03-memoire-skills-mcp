@@ -1,0 +1,358 @@
+{
+  "arm": "B_tool_search",
+  "rep": 2,
+  "dossier": "dossier_01",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0501",
+    "montant_ttc": 4104.0,
+    "justification": "Facture FA-2026-0501 d'Ateliers Moreau Mécanique entièrement conforme au bon de commande BC-2026-101 et au bon de livraison BL-2026-101 : SIRET valide (791 445 208 00031), aucun doublon dans l'historique des paiements, calculs exacts (2 520,00 € + 900,00 € = 3 420,00 € HT, TVA 20 % = 684,00 €, Total TTC = 4 104,00 €) et concordance exacte des quantités et prix unitaires.",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0501",
+    "fournisseur": "Ateliers Moreau Mécanique",
+    "montant_ttc": 4104.0,
+    "justification": "Facture FA-2026-0501 conforme au bon de commande BC-2026-101 et au bon de livraison BL-2026-101 (quantités 12 USIN-44 à 210 € HT et 15 BRIDE-12 à 60 € HT), calculs exacts (3 420,00 € HT, TVA 20 % 684,00 €, 4 104,00 € TTC), SIRET 791 445 208 00031 présent et aucun doublon détecté.",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Ateliers Moreau Mécanique · FA-2026-0501 · 4104.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "dossier facture commande livraison ocr email archive doublon calcul paiement"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 11,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 17728,
+    "cached_tokens": 4771,
+    "output_tokens": 825,
+    "thought_tokens": 956,
+    "cost_usd": 0.033151
+  },
+  "latency_s": 24.19,
+  "local_rpc_ms": 338.25,
+  "local_tool_exec_ms": 106.24,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 34,
+        "thought_tokens": 79,
+        "cost_usd": 0.002475
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "dossier facture commande livraison ocr email archive doublon calcul paiement"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2620,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.00453
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2620,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.00453
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-101",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Ateliers Moreau Mécanique",
+          "siret_fournisseur": "791 445 208 00031",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "USIN-44",
+              "designation": "Arbres de transmission usinés acier C45",
+              "qte": 12,
+              "prix_unitaire_ht": 210.0
+            },
+            {
+              "ref": "BRIDE-12",
+              "designation": "Brides d'accouplement alésées Ø40",
+              "qte": 15,
+              "prix_unitaire_ht": 60.0
+            }
+          ],
+          "total_ht_commande": 3420.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-101",
+          "numero_bc": "BC-2026-101",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Ateliers Moreau Mécanique",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "USIN-44",
+              "designation": "Arbres de transmission usinés acier C45",
+              "qte_livree": 12,
+              "prix_unitaire_ht": 210.0
+            },
+            {
+              "ref": "BRIDE-12",
+              "designation": "Brides d'accouplement alésées Ø40",
+              "qte_livree": 15,
+              "prix_unitaire_ht": 60.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2620,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 33,
+        "cost_usd": 0.00453
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1094,
+        "couche_texte_presente": true,
+        "texte": "Ateliers Moreau Mécanique\nÉMETTEUR\nAteliers Moreau Mécanique\n8 rue Ampère, 38000 Grenoble\nSIRET : 791 445 208 00031\nTVA Intra : FR 61 791445208\nFACTURÉ À\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA Intra : FR 42 904118220\nFacture n° : FA-2026-0501\nDate : 12/11/2026\nRéf. commande : BC-2026-101\nÉchéance : 31/12/2026\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nMONTANT HT\nUSIN-44\nArbres de transmission usinés acier C45\n12\n210,00 €\n2 520,00 €\nBRIDE-12\nBrides d'accouplement alésées Ø40\n15\n60,00 €\n900,00 €\nTotal HT :\n3 420,00 €\nTVA (20 %) :\n684,00 €\nTotal TTC :\n4 104,00 €\n8 rue Ampère, 38000 Grenoble\nFACTURE\nAteliers Moreau Mécanique — 8 rue Ampère, 38000 Grenoble · SIRET : 791 445 208 00031 · RCS Grenoble B 791 445 208 · N° TVA Intracommunautaire : FR 61\n791445208\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 4012 3400 0100 4521 881 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Ateliers Moreau Mécanique",
+        "montant_ttc": 4104,
+        "numero_facture": "FA-2026-0501"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          2520,
+          900
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 3420,
+        "total_ttc": 4104
+      },
+      "result": {
+        "somme_lignes_ht": 3420.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 684.0,
+        "ttc_attendu": 4104.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-101"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Moreau"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0501"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3821,
+        "cached_tokens": 571,
+        "output_tokens": 222,
+        "thought_tokens": 232,
+        "cost_usd": 0.008323
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Moreau"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4477,
+        "cached_tokens": 1772,
+        "output_tokens": 259,
+        "thought_tokens": 605,
+        "cost_usd": 0.01067
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Ateliers Moreau Mécanique",
+        "justification": "Facture FA-2026-0501 conforme au bon de commande BC-2026-101 et au bon de livraison BL-2026-101 (quantités 12 USIN-44 à 210 € HT et 15 BRIDE-12 à 60 € HT), calculs exacts (3 420,00 € HT, TVA 20 % 684,00 €, 4 104,00 € TTC), SIRET 791 445 208 00031 présent et aucun doublon détecté.",
+        "montant_ttc": 4104,
+        "numero_facture": "FA-2026-0501",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0501",
+        "fournisseur": "Ateliers Moreau Mécanique",
+        "montant_ttc": 4104.0,
+        "justification": "Facture FA-2026-0501 conforme au bon de commande BC-2026-101 et au bon de livraison BL-2026-101 (quantités 12 USIN-44 à 210 € HT et 15 BRIDE-12 à 60 € HT), calculs exacts (3 420,00 € HT, TVA 20 % 684,00 €, 4 104,00 € TTC), SIRET 791 445 208 00031 présent et aucun doublon détecté.",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Ateliers Moreau Mécanique · FA-2026-0501 · 4104.00 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5725,
+        "cached_tokens": 2428,
+        "output_tokens": 263,
+        "thought_tokens": 7,
+        "cost_usd": 0.007153
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0501\", \"montant_ttc\": 4104.0, \"justification\": \"Facture FA-2026-0501 d'Ateliers Moreau Mécanique entièrement conforme au bon de commande BC-2026-101 et au bon de livraison BL-2026-101 : SIRET valide (791 445 208 00031), aucun doublon dans l'historique des paiements, calculs exacts (2 520,00 € + 900,00 € = 3 420,00 € HT, TVA 20 % = 684,00 €, Total TTC = 4 104,00 €) et concordance exacte des quantités et prix unitaires.\", \"source_citee\": \"facture.pdf, bon_commande.json (BC-2026-101), bon_livraison.json (BL-2026-101)\"}"
+    }
+  ]
+}

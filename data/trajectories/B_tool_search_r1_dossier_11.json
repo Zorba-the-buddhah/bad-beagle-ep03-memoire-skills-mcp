@@ -1,0 +1,414 @@
+{
+  "arm": "B_tool_search",
+  "rep": 1,
+  "dossier": "dossier_11",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0511",
+    "montant_ttc": 3780.0,
+    "justification": "SIRET fournisseur valide (894 602 118 00016), aucun doublon dans l'historique des paiements, calculs exacts (3 150,00 EUR HT + 630,00 EUR TVA 20 % = 3 780,00 EUR TTC) et rapprochement 3 pièces exact entre BC-2026-111, BL-2026-111 et la facture FA-2026-0511 (3 unités AUD-CYB à 1 050,00 EUR HT).",
+    "source_citee": "facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0511",
+    "fournisseur": "Studio Képler Conseil",
+    "montant_ttc": 3780.0,
+    "justification": "Contrôle complet conforme : SIRET 894 602 118 00016 présent, aucun doublon détecté, calcul exact (3 150,00 € HT + 630,00 € TVA 20 % = 3 780,00 € TTC), rapprochement 3 pièces exact entre BC-2026-111, BL-2026-111 et FA-2026-0511 (3 jours AUD-CYB à 1 050,00 € HT).",
+    "source_citee": "facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Studio Képler Conseil · FA-2026-0511 · 3780.00 EUR (source citée : facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 15,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 21362,
+    "cached_tokens": 6175,
+    "output_tokens": 888,
+    "thought_tokens": 1098,
+    "cost_usd": 0.038139
+  },
+  "latency_s": 31.22,
+  "local_rpc_ms": 2504.82,
+  "local_tool_exec_ms": 2263.96,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 43,
+        "cost_usd": 0.002213
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2585,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 27,
+        "cost_usd": 0.004432
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2585,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 27,
+        "cost_usd": 0.004432
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-111",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Studio Képler Conseil",
+          "siret_fournisseur": "894 602 118 00016",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "AUD-CYB",
+              "designation": "Audit sécurité poste de travail et sauvegarde (3 jours)",
+              "qte": 3,
+              "prix_unitaire_ht": 1050.0
+            }
+          ],
+          "total_ht_commande": 3150.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-111",
+          "numero_bc": "BC-2026-111",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Studio Képler Conseil",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "AUD-CYB",
+              "designation": "Audit sécurité poste de travail et sauvegarde (3 jours)",
+              "qte_livree": 3,
+              "prix_unitaire_ht": 1050.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2585,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 27,
+        "cost_usd": 0.004432
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 0,
+        "couche_texte_presente": false,
+        "texte": ""
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3091,
+        "cached_tokens": 536,
+        "output_tokens": 119,
+        "thought_tokens": 87,
+        "cost_usd": 0.005418
+      },
+      "tool": "lancer_ocr_facture",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "moteur": "tesseract 5 (fra+eng, 250 DPI)",
+        "nb_caracteres": 1090,
+        "texte": "Studio Képler Conseil FACTURE\n11 rue des Martyrs, 75009 Paris Réf. facture : FA-2026-0511\nÉmise le 17/11/2026 : Commande BC-2026-111\nÉchéance : 31/12/2026\nPRESTATAIRE / FOURNISSEUR DESTINATAIRE\nStudio Képler Conseil Atelier Beagle SAS\n11 rue des Martyrs, 75009 Paris 14 rue des Tanneries, 69009 Lyon, France\nSIRET : 894 602 118 00016 TVA : FR 42 904118220\nTVA : FR 09 894602118\nRÉF. PRESTATION / ARTICLE QTÉ PUHT TOTAL HT\nAUD-CYB Audit sécurité poste de travail et sauvegarde (3 jours) 3 1 050,00 € 3 150,00 €\nBASE HORS TAXES TVA APPLICABLE (20 %) NET À RÉGLER\n3 150,00 € 630,00 € 3 780,00 €\nORIGINALE\nARCHIVÉE\nStudio Képler Conseil — 11 rue des Martyrs, 75009 Paris - SIRET : 894 602 118 00016 : RCS Paris B 894 602 118 - N° TVA Intracommunautaire : FR 09\n894602118\nConditions de règlement : virement à 30 jours fin de mois - IBAN : FR76 3000 3032 1000 0200 1184 522 : Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-\n10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3091,
+        "cached_tokens": 536,
+        "output_tokens": 119,
+        "thought_tokens": 87,
+        "cost_usd": 0.005418
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Képler"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3091,
+        "cached_tokens": 536,
+        "output_tokens": 119,
+        "thought_tokens": 87,
+        "cost_usd": 0.005418
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-111"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3091,
+        "cached_tokens": 536,
+        "output_tokens": 119,
+        "thought_tokens": 87,
+        "cost_usd": 0.005418
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Képler"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3091,
+        "cached_tokens": 536,
+        "output_tokens": 119,
+        "thought_tokens": 87,
+        "cost_usd": 0.005418
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-111"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3976,
+        "cached_tokens": 1042,
+        "output_tokens": 195,
+        "thought_tokens": 367,
+        "cost_usd": 0.008694
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Studio Képler Conseil",
+        "montant_ttc": 3780,
+        "numero_facture": "FA-2026-0511"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3976,
+        "cached_tokens": 1042,
+        "output_tokens": 195,
+        "thought_tokens": 367,
+        "cost_usd": 0.008694
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          3150
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 3150,
+        "total_ttc": 3780
+      },
+      "result": {
+        "somme_lignes_ht": 3150.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 630.0,
+        "ttc_attendu": 3780.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3976,
+        "cached_tokens": 1042,
+        "output_tokens": 195,
+        "thought_tokens": 367,
+        "cost_usd": 0.008694
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0511"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3976,
+        "cached_tokens": 1042,
+        "output_tokens": 195,
+        "thought_tokens": 367,
+        "cost_usd": 0.008694
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Kepler"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3976,
+        "cached_tokens": 1042,
+        "output_tokens": 195,
+        "thought_tokens": 367,
+        "cost_usd": 0.008694
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0511"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4719,
+        "cached_tokens": 1927,
+        "output_tokens": 249,
+        "thought_tokens": 562,
+        "cost_usd": 0.010415
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Studio Képler Conseil",
+        "justification": "Contrôle complet conforme : SIRET 894 602 118 00016 présent, aucun doublon détecté, calcul exact (3 150,00 € HT + 630,00 € TVA 20 % = 3 780,00 € TTC), rapprochement 3 pièces exact entre BC-2026-111, BL-2026-111 et FA-2026-0511 (3 jours AUD-CYB à 1 050,00 € HT).",
+        "montant_ttc": 3780,
+        "numero_facture": "FA-2026-0511",
+        "source_citee": "facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0511",
+        "fournisseur": "Studio Képler Conseil",
+        "montant_ttc": 3780.0,
+        "justification": "Contrôle complet conforme : SIRET 894 602 118 00016 présent, aucun doublon détecté, calcul exact (3 150,00 € HT + 630,00 € TVA 20 % = 3 780,00 € TTC), rapprochement 3 pièces exact entre BC-2026-111, BL-2026-111 et FA-2026-0511 (3 jours AUD-CYB à 1 050,00 € HT).",
+        "source_citee": "facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Studio Képler Conseil · FA-2026-0511 · 3780.00 EUR (source citée : facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 5906,
+        "cached_tokens": 2670,
+        "output_tokens": 243,
+        "thought_tokens": 12,
+        "cost_usd": 0.006967
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0511\", \"montant_ttc\": 3780.0, \"justification\": \"SIRET fournisseur valide (894 602 118 00016), aucun doublon dans l'historique des paiements, calculs exacts (3 150,00 EUR HT + 630,00 EUR TVA 20 % = 3 780,00 EUR TTC) et rapprochement 3 pièces exact entre BC-2026-111, BL-2026-111 et la facture FA-2026-0511 (3 unités AUD-CYB à 1 050,00 EUR HT).\", \"source_citee\": \"facture.pdf (OCR Tesseract), bon_commande.json (BC-2026-111), bon_livraison.json (BL-2026-111)\"}"
+    }
+  ]
+}

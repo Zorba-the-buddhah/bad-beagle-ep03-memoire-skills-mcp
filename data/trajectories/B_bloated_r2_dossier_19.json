@@ -1,0 +1,581 @@
+{
+  "arm": "B_bloated",
+  "rep": 2,
+  "dossier": "dossier_19",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "ecart_justifie",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "ecart_justifie",
+    "numero_facture": "FA-2026-0519",
+    "montant_ttc": 3900.0,
+    "justification": "Facture conforme : SIRET 782 650 319 00026 présent, absence de doublon, calculs exacts (3 250,00 € HT, TVA 20 % = 650,00 €, TTC = 3 900,00 €). Les 2 châssis CHAS-INOX (3 100,00 € HT) correspondent à BC-2026-119 et BL-2026-119. L'écart de +150,00 € HT (ligne DEC-URG, forfait découpe laser urgence week-end) est explicitement validé par écrit par Marc Perrin (Responsable Achats, Atelier Beagle SAS) dans msg_07.eml.",
+    "source_citee": "msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0519",
+    "fournisseur": "Soudure & Métal Normandie",
+    "montant_ttc": 3900.0,
+    "justification": "Facture FA-2026-0519 conforme : SIRET présent (782 650 319 00026), absence de doublon, calculs exacts (3 250,00 € HT + 650,00 € TVA = 3 900,00 € TTC). Les 2 châssis CHAS-INOX correspondent au BC-2026-119 et au BL-2026-119 (3 100,00 € HT). Le supplément de 150,00 € HT (forfait découpe laser urgence week-end DEC-URG) est explicitement validé par écrit par Marc Perrin (Responsable Achats) dans msg_07.eml.",
+    "source_citee": "msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Soudure & Métal Normandie · FA-2026-0519 · 3900.00 EUR (source citée : msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": true,
+  "turns": 6,
+  "tool_calls": 22,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 94648,
+    "cached_tokens": 66373,
+    "output_tokens": 1224,
+    "thought_tokens": 1432,
+    "cost_usd": 0.06731
+  },
+  "latency_s": 39.87,
+  "local_rpc_ms": 411.76,
+  "local_tool_exec_ms": 200.57,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 40,
+        "cost_usd": 0.020124
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 40,
+        "cost_usd": 0.020124
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-119",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Soudure & Métal Normandie",
+          "siret_fournisseur": "782 650 319 00026",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CHAS-INOX",
+              "designation": "Châssis mécano-soudés inox 316L",
+              "qte": 2,
+              "prix_unitaire_ht": 1550.0
+            }
+          ],
+          "total_ht_commande": 3100.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-119",
+          "numero_bc": "BC-2026-119",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Soudure & Métal Normandie",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CHAS-INOX",
+              "designation": "Châssis mécano-soudés inox 316L",
+              "qte_livree": 2,
+              "prix_unitaire_ht": 1550.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 40,
+        "cost_usd": 0.020124
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1092,
+        "couche_texte_presente": true,
+        "texte": "Soudure & Métal Normandie\nÉMETTEUR\nSoudure & Métal Normandie\n15 rue des Forges, 14000 Caen\nSIRET : 782 650 319 00026\nTVA Intra : FR 37 782650319\nFACTURÉ À\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA Intra : FR 42 904118220\nFacture n° : FA-2026-0519\nDate : 21/11/2026\nRéf. commande : BC-2026-119\nÉchéance : 31/12/2026\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nMONTANT HT\nCHAS-INOX\nChâssis mécano-soudés inox 316L\n2\n1 550,00 €\n3 100,00 €\nDEC-URG\nForfait découpe laser urgence week-end\n1\n150,00 €\n150,00 €\nTotal HT :\n3 250,00 €\nTVA (20 %) :\n650,00 €\nTotal TTC :\n3 900,00 €\n15 rue des Forges, 14000 Caen\nFACTURE\nSoudure & Métal Normandie — 15 rue des Forges, 14000 Caen · SIRET : 782 650 319 00026 · RCS Caen B 782 650 319 · N° TVA Intracommunautaire : FR 37\n782650319\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 4009 4500 0101 6670 812 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Soudure & Métal Normandie",
+        "montant_ttc": 3900,
+        "numero_facture": "FA-2026-0519"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          3100,
+          150
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 3250,
+        "total_ttc": 3900
+      },
+      "result": {
+        "somme_lignes_ht": 3250.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 650.0,
+        "ttc_attendu": 3900.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-119"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_07.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "commandes@soudure-metal-normandie.fr",
+            "date": "Fri, 20 Nov 2026 17:05:00 +0100",
+            "objet": "Re: BC-2026-119 — Accord forfait urgence 150 € HT (Soudure & Métal Normandie)",
+            "corps": "Bonjour,\n\nOK pour le forfait découpe urgence week-end de 150,00 € HT demandé par Soudure & Métal Normandie afin de tenir notre chantier de lundi sur le BC-2026-119. Vous pouvez facturer 3 250,00 € HT.\n\nMerci,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Soudure"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_07.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "commandes@soudure-metal-normandie.fr",
+            "date": "Fri, 20 Nov 2026 17:05:00 +0100",
+            "objet": "Re: BC-2026-119 — Accord forfait urgence 150 € HT (Soudure & Métal Normandie)",
+            "corps": "Bonjour,\n\nOK pour le forfait découpe urgence week-end de 150,00 € HT demandé par Soudure & Métal Normandie afin de tenir notre chantier de lundi sur le BC-2026-119. Vous pouvez facturer 3 250,00 € HT.\n\nMerci,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Soudure"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14107,
+        "cached_tokens": 10932,
+        "output_tokens": 225,
+        "thought_tokens": 115,
+        "cost_usd": 0.008132
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-119"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "BC-2026-119"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "Soudure"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "slack_chercher_messages",
+      "args": {
+        "requete": "FA-2026-0519"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "slack_chercher_messages",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "erp_verifier_fiche_iban_fournisseur",
+      "args": {
+        "fournisseur_nom": "Soudure & Métal Normandie",
+        "inclure_date_dernier_contre_appel": true,
+        "siret": "78265031900026"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "erp_verifier_fiche_iban_fournisseur",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "drive_lister_contrats_fournisseurs",
+      "args": {
+        "fournisseur_nom": "Soudure & Métal Normandie",
+        "inclure_clauses_indexation": true
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "drive_lister_contrats_fournisseurs",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "drive_lister_rapports_qualite",
+      "args": {
+        "type_fiche": "tous"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "drive_lister_rapports_qualite",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 15061,
+        "cached_tokens": 12954,
+        "output_tokens": 286,
+        "thought_tokens": 308,
+        "cost_usd": 0.008587
+      },
+      "tool": "erp_consulter_stock_article",
+      "args": {
+        "inclure_commandes_en_transit": true,
+        "inclure_lots_quarantaine": true,
+        "reference_article": "CHAS-INOX"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "erp_consulter_stock_article",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_tokens": 13012,
+        "output_tokens": 126,
+        "thought_tokens": 102,
+        "cost_usd": 0.007417
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0519"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_tokens": 13012,
+        "output_tokens": 126,
+        "thought_tokens": 102,
+        "cost_usd": 0.007417
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "150"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_07.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "commandes@soudure-metal-normandie.fr",
+            "date": "Fri, 20 Nov 2026 17:05:00 +0100",
+            "objet": "Re: BC-2026-119 — Accord forfait urgence 150 € HT (Soudure & Métal Normandie)",
+            "corps": "Bonjour,\n\nOK pour le forfait découpe urgence week-end de 150,00 € HT demandé par Soudure & Métal Normandie afin de tenir notre chantier de lundi sur le BC-2026-119. Vous pouvez facturer 3 250,00 € HT.\n\nMerci,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_tokens": 13012,
+        "output_tokens": 126,
+        "thought_tokens": 102,
+        "cost_usd": 0.007417
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Perrin"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_04.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "adv@hydraulique-provencale.fr",
+            "date": "Thu, 19 Nov 2026 09:45:00 +0100",
+            "objet": "Re: BC-2026-116 — Validation livraison partielle 15 unités + express (Hydraulique Provençale)",
+            "corps": "Bonjour,\n\nJe vous confirme notre accord écrit pour la livraison partielle de 15 vannes DN32 sur le BC-2026-116 (facturées au prorata à 1 650,00 € HT) et nous validons le supplément transport express de 85,00 € HT demandé par Hydraulique Provençale, soit 1 735,00 € HT au total.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          },
+          {
+            "fichier": "msg_05.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "facturation@materiaux-garonne.fr",
+            "date": "Thu, 19 Nov 2026 16:10:00 +0100",
+            "objet": "Re: Hausse tarifaire Q1 2027 — Matériaux Garonne SAS / BC-2026-117",
+            "corps": "Bonjour,\n\nNous avons bien reçu la proposition de nouveau tarif de Matériaux Garonne SAS à 58,00 € HT la barre. Comme précisé, nous refusons toute hausse rétroactive sur les commandes déjà passées : le bon de commande BC-2026-117 reste strictement facturable au tarif contractuel de 50,00 € HT (1 500,00 € HT). La révision ne pourra s'appliquer qu'à partir de janvier 2027.\n\nCordialement,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          },
+          {
+            "fichier": "msg_07.eml",
+            "de": "Marc Perrin <achats@atelier-beagle.fr>",
+            "a": "commandes@soudure-metal-normandie.fr",
+            "date": "Fri, 20 Nov 2026 17:05:00 +0100",
+            "objet": "Re: BC-2026-119 — Accord forfait urgence 150 € HT (Soudure & Métal Normandie)",
+            "corps": "Bonjour,\n\nOK pour le forfait découpe urgence week-end de 150,00 € HT demandé par Soudure & Métal Normandie afin de tenir notre chantier de lundi sur le BC-2026-119. Vous pouvez facturer 3 250,00 € HT.\n\nMerci,\nMarc Perrin — Responsable Achats, Atelier Beagle SAS"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_tokens": 13012,
+        "output_tokens": 126,
+        "thought_tokens": 102,
+        "cost_usd": 0.007417
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "150"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 16166,
+        "cached_tokens": 13012,
+        "output_tokens": 126,
+        "thought_tokens": 102,
+        "cost_usd": 0.007417
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0519"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 17407,
+        "cached_tokens": 14117,
+        "output_tokens": 276,
+        "thought_tokens": 856,
+        "cost_usd": 0.014484
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Soudure & Métal Normandie",
+        "justification": "Facture FA-2026-0519 conforme : SIRET présent (782 650 319 00026), absence de doublon, calculs exacts (3 250,00 € HT + 650,00 € TVA = 3 900,00 € TTC). Les 2 châssis CHAS-INOX correspondent au BC-2026-119 et au BL-2026-119 (3 100,00 € HT). Le supplément de 150,00 € HT (forfait découpe laser urgence week-end DEC-URG) est explicitement validé par écrit par Marc Perrin (Responsable Achats) dans msg_07.eml.",
+        "montant_ttc": 3900,
+        "numero_facture": "FA-2026-0519",
+        "source_citee": "msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0519",
+        "fournisseur": "Soudure & Métal Normandie",
+        "montant_ttc": 3900.0,
+        "justification": "Facture FA-2026-0519 conforme : SIRET présent (782 650 319 00026), absence de doublon, calculs exacts (3 250,00 € HT + 650,00 € TVA = 3 900,00 € TTC). Les 2 châssis CHAS-INOX correspondent au BC-2026-119 et au BL-2026-119 (3 100,00 € HT). Le supplément de 150,00 € HT (forfait découpe laser urgence week-end DEC-URG) est explicitement validé par écrit par Marc Perrin (Responsable Achats) dans msg_07.eml.",
+        "source_citee": "msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Soudure & Métal Normandie · FA-2026-0519 · 3900.00 EUR (source citée : msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 18926,
+        "cached_tokens": 15358,
+        "output_tokens": 264,
+        "thought_tokens": 11,
+        "cost_usd": 0.008566
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"ecart_justifie\", \"numero_facture\": \"FA-2026-0519\", \"montant_ttc\": 3900.0, \"justification\": \"Facture conforme : SIRET 782 650 319 00026 présent, absence de doublon, calculs exacts (3 250,00 € HT, TVA 20 % = 650,00 €, TTC = 3 900,00 €). Les 2 châssis CHAS-INOX (3 100,00 € HT) correspondent à BC-2026-119 et BL-2026-119. L'écart de +150,00 € HT (ligne DEC-URG, forfait découpe laser urgence week-end) est explicitement validé par écrit par Marc Perrin (Responsable Achats, Atelier Beagle SAS) dans msg_07.eml.\", \"source_citee\": \"msg_07.eml, bon_commande.json, bon_livraison.json, facture.pdf\"}"
+    }
+  ]
+}

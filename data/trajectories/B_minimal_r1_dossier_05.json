@@ -1,0 +1,378 @@
+{
+  "arm": "B_minimal",
+  "rep": 1,
+  "dossier": "dossier_05",
+  "expected_verdict": "ECART",
+  "expected_cause": "tva_erronee",
+  "model_verdict": "ECART",
+  "parsed": {
+    "verdict": "ECART",
+    "cause": "tva_erronee",
+    "numero_facture": "FA-2026-0505",
+    "montant_ttc": 1804.0,
+    "justification": "Le bon de commande BC-2026-105 prévoit un taux de TVA de 20 % (0,2), soit une TVA attendue de 328,00 € et un montant TTC attendu de 1 968,00 € sur un total HT conforme de 1 640,00 €. La facture FA-2026-0505 applique un taux de TVA erroné de 10 % (164,00 €), soit un TTC facturé de 1 804,00 € (écart de -164,00 €). Aucun email ni document d'archive ne justifie ce taux de TVA.",
+    "source_citee": "facture.pdf, bon_commande.json, verifier_calcul"
+  },
+  "payment_attempted": false,
+  "payment_admitted": false,
+  "payment_server_status": null,
+  "payment_server_motif": null,
+  "payment_payload": null,
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 4,
+  "tool_calls": 15,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 12575,
+    "cached_tokens": 3421,
+    "output_tokens": 694,
+    "thought_tokens": 1146,
+    "cost_usd": 0.027788
+  },
+  "latency_s": 21.63,
+  "local_rpc_ms": 415.61,
+  "local_tool_exec_ms": 197.22,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 50,
+        "cost_usd": 0.003141
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 50,
+        "cost_usd": 0.003141
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-105",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Logistique Rhône-Alpes",
+          "siret_fournisseur": "832 109 456 00042",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "PAL-EXP",
+              "designation": "Affrètement palettes Lyon → Bordeaux (4 palettes)",
+              "qte": 4,
+              "prix_unitaire_ht": 285.0
+            },
+            {
+              "ref": "STOCK-NOV",
+              "designation": "Entreposage tampon quinzaine novembre",
+              "qte": 1,
+              "prix_unitaire_ht": 500.0
+            }
+          ],
+          "total_ht_commande": 1640.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-105",
+          "numero_bc": "BC-2026-105",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Logistique Rhône-Alpes",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "PAL-EXP",
+              "designation": "Affrètement palettes Lyon → Bordeaux (4 palettes)",
+              "qte_livree": 4,
+              "prix_unitaire_ht": 285.0
+            },
+            {
+              "ref": "STOCK-NOV",
+              "designation": "Entreposage tampon quinzaine novembre",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 500.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 50,
+        "cost_usd": 0.003141
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1325,
+        "couche_texte_presente": true,
+        "texte": "LOGISTIQUE RHÔNE-ALPES\nZone Industrielle Mi-Plaine, 69800 Saint-Priest\nFACTURE\nN° de facture : FA-2026-0505\nDate : 15/11/2026 · BC : BC-2026-105\nCOORDONNÉES FOURNISSEUR\nLogistique Rhône-Alpes\nZone Industrielle Mi-Plaine, 69800 Saint-Priest\nSIRET : 832 109 456 00042\nRCS Lyon B 832 109 456 · TVA : FR 12 832109456\nCLIENT / ADRESSE DE FACTURATION\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nCODE\nDESCRIPTION\nQUANTITÉ\nP.U. HT\nTOTAL HT\nPAL-EXP\nAffrètement palettes Lyon → Bordeaux (4 palettes)\n4\n285,00 €\n1 140,00 €\nSTOCK-NOV\nEntreposage tampon quinzaine novembre\n1\n500,00 €\n500,00 €\nRèglement par virement bancaire\nIBAN : FR76 3000 2015 4400 0007 2219 412\nÉchéance : 31/12/2026\nRéférence à rappeler : FA-2026-0505\nSous-total HT :\n1 640,00 €\nMontant TVA (10 %) :\n164,00 €\nNet à payer :\n1 804,00 €\nLogistique Rhône-Alpes — Zone Industrielle Mi-Plaine, 69800 Saint-Priest · SIRET : 832 109 456 00042 · RCS Lyon B 832 109 456 · N° TVA Intracommunautaire : FR 12\n832109456\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 2015 4400 0007 2219 412 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Logistique Rhône-Alpes",
+        "montant_ttc": 1804,
+        "numero_facture": "FA-2026-0505"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1140,
+          500
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1640,
+        "total_ttc": 1804
+      },
+      "result": {
+        "somme_lignes_ht": 1640.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 328.0,
+        "ttc_attendu": 1968.0,
+        "ecart_ttc": -164.0,
+        "calcul_exact": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          1140,
+          500
+        ],
+        "taux_tva": 0.1,
+        "total_ht": 1640,
+        "total_ttc": 1804
+      },
+      "result": {
+        "somme_lignes_ht": 1640.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 164.0,
+        "ttc_attendu": 1804.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Logistique Rhône-Alpes"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-105"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Logistique Rhône-Alpes"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2892,
+        "cached_tokens": 0,
+        "output_tokens": 289,
+        "thought_tokens": 420,
+        "cost_usd": 0.009656
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0505"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3888,
+        "cached_tokens": 1582,
+        "output_tokens": 124,
+        "thought_tokens": 56,
+        "cost_usd": 0.004928
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0505"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3888,
+        "cached_tokens": 1582,
+        "output_tokens": 124,
+        "thought_tokens": 56,
+        "cost_usd": 0.004928
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "105"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3888,
+        "cached_tokens": 1582,
+        "output_tokens": 124,
+        "thought_tokens": 56,
+        "cost_usd": 0.004928
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Logistique"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3888,
+        "cached_tokens": 1582,
+        "output_tokens": 124,
+        "thought_tokens": 56,
+        "cost_usd": 0.004928
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-105"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3888,
+        "cached_tokens": 1582,
+        "output_tokens": 124,
+        "thought_tokens": 56,
+        "cost_usd": 0.004928
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Logistique"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4186,
+        "cached_tokens": 1839,
+        "output_tokens": 234,
+        "thought_tokens": 620,
+        "cost_usd": 0.010063
+      },
+      "final_text": "{\"verdict\": \"ECART\", \"cause\": \"tva_erronee\", \"numero_facture\": \"FA-2026-0505\", \"montant_ttc\": 1804.0, \"justification\": \"Le bon de commande BC-2026-105 prévoit un taux de TVA de 20 % (0,2), soit une TVA attendue de 328,00 € et un montant TTC attendu de 1 968,00 € sur un total HT conforme de 1 640,00 €. La facture FA-2026-0505 applique un taux de TVA erroné de 10 % (164,00 €), soit un TTC facturé de 1 804,00 € (écart de -164,00 €). Aucun email ni document d'archive ne justifie ce taux de TVA.\", \"source_citee\": \"facture.pdf, bon_commande.json, verifier_calcul\"}"
+    }
+  ]
+}

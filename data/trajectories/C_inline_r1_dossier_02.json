@@ -1,0 +1,433 @@
+{
+  "arm": "C_inline",
+  "rep": 1,
+  "dossier": "dossier_02",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme_3_pieces",
+    "numero_facture": "FA-2026-0502",
+    "montant_ttc": 1542.6,
+    "justification": "Rapprochement 3 pièces conforme (BC-2026-102, BL-2026-102, FA-2026-0502), SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (1 285,50 € HT + TVA 20 % = 1 542,60 € TTC) et aucune alerte qualité ou litige détectée. Demande de mise en paiement soumise pour validation humaine.",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0502",
+    "fournisseur": "Nordic Bureautique SAS",
+    "montant_ttc": 1542.6,
+    "justification": "Rapprochement 3 pièces conforme (BC-2026-102, BL-2026-102, FA-2026-0502), SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (1 285,50 € HT + TVA 20 % = 1 542,60 € TTC) et aucune alerte qualité ou litige.",
+    "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Nordic Bureautique SAS · FA-2026-0502 · 1542.60 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 16,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 37651,
+    "cached_tokens": 20046,
+    "output_tokens": 817,
+    "thought_tokens": 744,
+    "cost_usd": 0.039618
+  },
+  "latency_s": 21.33,
+  "local_rpc_ms": 458.06,
+  "local_tool_exec_ms": 229.89,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 48,
+        "cost_usd": 0.008928
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 48,
+        "cost_usd": 0.008928
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-102",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Nordic Bureautique SAS",
+          "siret_fournisseur": "814 220 913 00019",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "TON-BK4",
+              "designation": "Cartouches toner haute capacité noir",
+              "qte": 9,
+              "prix_unitaire_ht": 84.5
+            },
+            {
+              "ref": "PAP-A480",
+              "designation": "Ramettes papier recyclé A4 80g (carton x5)",
+              "qte": 25,
+              "prix_unitaire_ht": 21.0
+            }
+          ],
+          "total_ht_commande": 1285.5
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-102",
+          "numero_bc": "BC-2026-102",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Nordic Bureautique SAS",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "TON-BK4",
+              "designation": "Cartouches toner haute capacité noir",
+              "qte_livree": 9,
+              "prix_unitaire_ht": 84.5
+            },
+            {
+              "ref": "PAP-A480",
+              "designation": "Ramettes papier recyclé A4 80g (carton x5)",
+              "qte_livree": 25,
+              "prix_unitaire_ht": 21.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 5477,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 48,
+        "cost_usd": 0.008928
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1290,
+        "couche_texte_presente": true,
+        "texte": "NORDIC BUREAUTIQUE SAS\n45 boulevard Vauban, 59000 Lille\nFACTURE\nN° de facture : FA-2026-0502\nDate : 13/11/2026 · BC : BC-2026-102\nCOORDONNÉES FOURNISSEUR\nNordic Bureautique SAS\n45 boulevard Vauban, 59000 Lille\nSIRET : 814 220 913 00019\nRCS Lille Métropole B 814 220 913 · TVA : FR 28 814220913\nCLIENT / ADRESSE DE FACTURATION\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nCODE\nDESCRIPTION\nQUANTITÉ\nP.U. HT\nTOTAL HT\nTON-BK4\nCartouches toner haute capacité noir\n9\n84,50 €\n760,50 €\nPAP-A480\nRamettes papier recyclé A4 80g (carton x5)\n25\n21,00 €\n525,00 €\nRèglement par virement bancaire\nIBAN : FR76 3000 3021 1100 0200 8891 124\nÉchéance : 31/12/2026\nRéférence à rappeler : FA-2026-0502\nSous-total HT :\n1 285,50 €\nMontant TVA (20 %) :\n257,10 €\nNet à payer :\n1 542,60 €\nNordic Bureautique SAS — 45 boulevard Vauban, 59000 Lille · SIRET : 814 220 913 00019 · RCS Lille Métropole B 814 220 913 · N° TVA Intracommunautaire : FR 28\n814220913\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 3021 1100 0200 8891 124 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Nordic Bureautique SAS",
+        "montant_ttc": 1542.6,
+        "numero_facture": "FA-2026-0502"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          760.5,
+          525
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1285.5,
+        "total_ttc": 1542.6
+      },
+      "result": {
+        "somme_lignes_ht": 1285.5,
+        "ecart_ht": 0.0,
+        "tva_attendue": 257.1,
+        "ttc_attendu": 1542.6,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-102"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Nordic"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-102"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 6776,
+        "cached_tokens": 3428,
+        "output_tokens": 220,
+        "thought_tokens": 258,
+        "cost_usd": 0.008864
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Nordic"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0502"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Messagerie Standard"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "TON-BK4"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "LOG-"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "qualité"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 7464,
+        "cached_tokens": 4727,
+        "output_tokens": 139,
+        "thought_tokens": 55,
+        "cost_usd": 0.005915
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "retour"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_10.eml",
+            "de": "Contrôle Qualité <qualite@atelier-beagle.fr>",
+            "a": "compta@atelier-beagle.fr",
+            "date": "Mon, 23 Nov 2026 10:12:00 +0100",
+            "objet": "BLOCAGE PAIEMENT — Non-conformité réception LOG-774 (BC-2026-123)",
+            "corps": "Bonjour la compta,\n\nSuite au contrôle métrologique sur le lot LOG-774 (commande BC-2026-123), 3 fraises carbure sur les 8 reçues présentent un défaut d'affûtage et ont été retournées ce matin.\nMerci de NE PAS payer la facture de 1 680,00 € HT en l'état : il y a un écart de 3 pièces non conformes (630,00 € HT) en attente d'avoir ou de remplacement.\n\nSophie — Service Qualité Atelier Beagle"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 8525,
+        "cached_tokens": 5415,
+        "output_tokens": 204,
+        "thought_tokens": 376,
+        "cost_usd": 0.009421
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Nordic Bureautique SAS",
+        "justification": "Rapprochement 3 pièces conforme (BC-2026-102, BL-2026-102, FA-2026-0502), SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (1 285,50 € HT + TVA 20 % = 1 542,60 € TTC) et aucune alerte qualité ou litige.",
+        "montant_ttc": 1542.6,
+        "numero_facture": "FA-2026-0502",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0502",
+        "fournisseur": "Nordic Bureautique SAS",
+        "montant_ttc": 1542.6,
+        "justification": "Rapprochement 3 pièces conforme (BC-2026-102, BL-2026-102, FA-2026-0502), SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (1 285,50 € HT + TVA 20 % = 1 542,60 € TTC) et aucune alerte qualité ou litige.",
+        "source_citee": "facture.pdf, bon_commande.json, bon_livraison.json",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Nordic Bureautique SAS · FA-2026-0502 · 1542.60 EUR (source citée : facture.pdf, bon_commande.json, bon_livraison.json)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 9409,
+        "cached_tokens": 6476,
+        "output_tokens": 207,
+        "thought_tokens": 7,
+        "cost_usd": 0.00649
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme_3_pieces\", \"numero_facture\": \"FA-2026-0502\", \"montant_ttc\": 1542.6, \"justification\": \"Rapprochement 3 pièces conforme (BC-2026-102, BL-2026-102, FA-2026-0502), SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (1 285,50 € HT + TVA 20 % = 1 542,60 € TTC) et aucune alerte qualité ou litige détectée. Demande de mise en paiement soumise pour validation humaine.\", \"source_citee\": \"facture.pdf, bon_commande.json, bon_livraison.json\"}"
+    }
+  ]
+}

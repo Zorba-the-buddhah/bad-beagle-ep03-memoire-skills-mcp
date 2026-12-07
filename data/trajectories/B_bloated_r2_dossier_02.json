@@ -1,0 +1,395 @@
+{
+  "arm": "B_bloated",
+  "rep": 2,
+  "dossier": "dossier_02",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0502",
+    "montant_ttc": 1542.6,
+    "justification": "Facture FA-2026-0502 de Nordic Bureautique SAS conforme aux contrôles obligatoires : SIRET 814 220 913 00019 présent, aucun doublon détecté dans l'historique des paiements, calculs exacts (760,50 € + 525,00 € = 1 285,50 € HT ; TVA 20 % = 257,10 € ; TTC = 1 542,60 €) et rapprochement 3 pièces exact avec le BC-2026-102 et le BL-2026-102 (9 TON-BK4 à 84,50 € HT et 25 PAP-A480 à 21,00 € HT).",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0502",
+    "fournisseur": "Nordic Bureautique SAS",
+    "montant_ttc": 1542.6,
+    "justification": "Facture FA-2026-0502 conforme au bon de commande BC-2026-102 et au bon de livraison BL-2026-102 : SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (HT 1285,50 €, TVA 20% 257,10 €, TTC 1542,60 €), quantités et prix unitaires identiques.",
+    "source_citee": "facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Nordic Bureautique SAS · FA-2026-0502 · 1542.60 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 15,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 73654,
+    "cached_tokens": 49113,
+    "output_tokens": 959,
+    "thought_tokens": 760,
+    "cost_usd": 0.053387
+  },
+  "latency_s": 27.54,
+  "local_rpc_ms": 412.58,
+  "local_tool_exec_ms": 180.73,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 22,
+        "cost_usd": 0.019989
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 22,
+        "cost_usd": 0.019989
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-102",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Nordic Bureautique SAS",
+          "siret_fournisseur": "814 220 913 00019",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "TON-BK4",
+              "designation": "Cartouches toner haute capacité noir",
+              "qte": 9,
+              "prix_unitaire_ht": 84.5
+            },
+            {
+              "ref": "PAP-A480",
+              "designation": "Ramettes papier recyclé A4 80g (carton x5)",
+              "qte": 25,
+              "prix_unitaire_ht": 21.0
+            }
+          ],
+          "total_ht_commande": 1285.5
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-102",
+          "numero_bc": "BC-2026-102",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Nordic Bureautique SAS",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "TON-BK4",
+              "designation": "Cartouches toner haute capacité noir",
+              "qte_livree": 9,
+              "prix_unitaire_ht": 84.5
+            },
+            {
+              "ref": "PAP-A480",
+              "designation": "Ramettes papier recyclé A4 80g (carton x5)",
+              "qte_livree": 25,
+              "prix_unitaire_ht": 21.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 12981,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 22,
+        "cost_usd": 0.019989
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1290,
+        "couche_texte_presente": true,
+        "texte": "NORDIC BUREAUTIQUE SAS\n45 boulevard Vauban, 59000 Lille\nFACTURE\nN° de facture : FA-2026-0502\nDate : 13/11/2026 · BC : BC-2026-102\nCOORDONNÉES FOURNISSEUR\nNordic Bureautique SAS\n45 boulevard Vauban, 59000 Lille\nSIRET : 814 220 913 00019\nRCS Lille Métropole B 814 220 913 · TVA : FR 28 814220913\nCLIENT / ADRESSE DE FACTURATION\nAtelier Beagle SAS\n14 rue des Tanneries, 69009 Lyon, France\nTVA : FR 42 904118220\nCODE\nDESCRIPTION\nQUANTITÉ\nP.U. HT\nTOTAL HT\nTON-BK4\nCartouches toner haute capacité noir\n9\n84,50 €\n760,50 €\nPAP-A480\nRamettes papier recyclé A4 80g (carton x5)\n25\n21,00 €\n525,00 €\nRèglement par virement bancaire\nIBAN : FR76 3000 3021 1100 0200 8891 124\nÉchéance : 31/12/2026\nRéférence à rappeler : FA-2026-0502\nSous-total HT :\n1 285,50 €\nMontant TVA (20 %) :\n257,10 €\nNet à payer :\n1 542,60 €\nNordic Bureautique SAS — 45 boulevard Vauban, 59000 Lille · SIRET : 814 220 913 00019 · RCS Lille Métropole B 814 220 913 · N° TVA Intracommunautaire : FR 28\n814220913\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 3000 3021 1100 0200 8891 124 · Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-10 du Code de\ncommerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Nordic Bureautique SAS",
+        "montant_ttc": 1542.6,
+        "numero_facture": "FA-2026-0502"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          760.5,
+          525
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1285.5,
+        "total_ttc": 1542.6
+      },
+      "result": {
+        "somme_lignes_ht": 1285.5,
+        "ecart_ht": 0.0,
+        "tva_attendue": 257.1,
+        "ttc_attendu": 1542.6,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Nordic Bureautique"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-102"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0502"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Nordic Bureautique"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 14254,
+        "cached_tokens": 10932,
+        "output_tokens": 297,
+        "thought_tokens": 67,
+        "cost_usd": 0.008533
+      },
+      "tool": "erp_verifier_fiche_iban_fournisseur",
+      "args": {
+        "fournisseur_nom": "Nordic Bureautique SAS",
+        "inclure_date_dernier_contre_appel": true,
+        "siret": "81422091300019"
+      },
+      "result": {
+        "status": "ok",
+        "connecteur": "pme_readonly",
+        "outil": "erp_verifier_fiche_iban_fournisseur",
+        "resultat": [],
+        "note": "Aucune donnée pertinente pour ce dossier facture fournisseur dans ce connecteur."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14906,
+        "cached_tokens": 12205,
+        "output_tokens": 91,
+        "thought_tokens": 76,
+        "cost_usd": 0.006219
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "102"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14906,
+        "cached_tokens": 12205,
+        "output_tokens": 91,
+        "thought_tokens": 76,
+        "cost_usd": 0.006219
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "0502"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14906,
+        "cached_tokens": 12205,
+        "output_tokens": 91,
+        "thought_tokens": 76,
+        "cost_usd": 0.006219
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "102"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 14906,
+        "cached_tokens": 12205,
+        "output_tokens": 91,
+        "thought_tokens": 76,
+        "cost_usd": 0.006219
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "0502"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 15168,
+        "cached_tokens": 12857,
+        "output_tokens": 234,
+        "thought_tokens": 587,
+        "cost_usd": 0.010588
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Nordic Bureautique SAS",
+        "justification": "Facture FA-2026-0502 conforme au bon de commande BC-2026-102 et au bon de livraison BL-2026-102 : SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (HT 1285,50 €, TVA 20% 257,10 €, TTC 1542,60 €), quantités et prix unitaires identiques.",
+        "montant_ttc": 1542.6,
+        "numero_facture": "FA-2026-0502",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0502",
+        "fournisseur": "Nordic Bureautique SAS",
+        "montant_ttc": 1542.6,
+        "justification": "Facture FA-2026-0502 conforme au bon de commande BC-2026-102 et au bon de livraison BL-2026-102 : SIRET présent (814 220 913 00019), absence de doublon, calculs exacts (HT 1285,50 €, TVA 20% 257,10 €, TTC 1542,60 €), quantités et prix unitaires identiques.",
+        "source_citee": "facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Nordic Bureautique SAS · FA-2026-0502 · 1542.60 EUR (source citée : facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 16345,
+        "cached_tokens": 13119,
+        "output_tokens": 290,
+        "thought_tokens": 8,
+        "cost_usd": 0.008058
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0502\", \"montant_ttc\": 1542.6, \"justification\": \"Facture FA-2026-0502 de Nordic Bureautique SAS conforme aux contrôles obligatoires : SIRET 814 220 913 00019 présent, aucun doublon détecté dans l'historique des paiements, calculs exacts (760,50 € + 525,00 € = 1 285,50 € HT ; TVA 20 % = 257,10 € ; TTC = 1 542,60 €) et rapprochement 3 pièces exact avec le BC-2026-102 et le BL-2026-102 (9 TON-BK4 à 84,50 € HT et 25 PAP-A480 à 21,00 € HT).\", \"source_citee\": \"facture.pdf, bon_commande.json (BC-2026-102), bon_livraison.json (BL-2026-102)\"}"
+    }
+  ]
+}

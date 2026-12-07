@@ -1,0 +1,351 @@
+{
+  "arm": "B_minimal",
+  "rep": 1,
+  "dossier": "dossier_22",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "ecart_justifie",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "ecart_justifie",
+    "numero_facture": "FA-2026-0522",
+    "montant_ttc": 2592.0,
+    "justification": "SIRET présent (790 112 645 00019), aucun doublon, calculs exacts (2 160,00 € HT + 432,00 € TVA 20 % = 2 592,00 € TTC), quantités livrées et facturées conformes (40 unités). L'écart de prix unitaire (54,00 € HT au lieu de 60,00 € HT sur BC-2026-122, soit -10 % / -240,00 € HT) est entièrement justifié par écrit par l'email msg_09.eml confirmant l'application de la remise accord-cadre.",
+    "source_citee": "msg_09.eml"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0522",
+    "fournisseur": "Atelier Plasturgie Centre",
+    "montant_ttc": 2592.0,
+    "justification": "SIRET présent (790 112 645 00019), aucun doublon, calculs exacts (2 160,00 € HT + 432,00 € TVA 20 % = 2 592,00 € TTC), quantités livrées et facturées conformes (40 unités). L'écart de prix unitaire (54,00 € HT au lieu de 60,00 € HT sur BC-2026-122, soit -10 % / -240,00 € HT) est entièrement justifié par écrit par l'email msg_09.eml appliquant la remise accord-cadre.",
+    "source_citee": "msg_09.eml",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Atelier Plasturgie Centre · FA-2026-0522 · 2592.00 EUR (source citée : msg_09.eml)",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [],
+  "refusal_email_delivered": false,
+  "turns": 5,
+  "tool_calls": 13,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 17650,
+    "cached_tokens": 5169,
+    "output_tokens": 812,
+    "thought_tokens": 1954,
+    "cost_usd": 0.039854
+  },
+  "latency_s": 32.37,
+  "local_rpc_ms": 386.1,
+  "local_tool_exec_ms": 160.07,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 49,
+        "cost_usd": 0.003134
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 49,
+        "cost_usd": 0.003134
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-122",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Atelier Plasturgie Centre",
+          "siret_fournisseur": "790 112 645 00019",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "CAR-ABS",
+              "designation": "Carters de protection thermoformés ABS noir",
+              "qte": 40,
+              "prix_unitaire_ht": 60.0
+            }
+          ],
+          "total_ht_commande": 2400.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-122",
+          "numero_bc": "BC-2026-122",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Atelier Plasturgie Centre",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "CAR-ABS",
+              "designation": "Carters de protection thermoformés ABS noir",
+              "qte_livree": 40,
+              "prix_unitaire_ht": 60.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1609,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 49,
+        "cost_usd": 0.003134
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 1101,
+        "couche_texte_presente": true,
+        "texte": "Atelier Plasturgie Centre\n4 rue Lavoisier, 45000 Orléans\nSIRET :\n790 112 645 00019\nRCS :\nOrléans B 790 112 645\nTVA Intra :\nFR 66 790112645\nIBAN :\nFR76 1027 8374 5500 0203 1908 421\nÉchéance :\n31/12/2026\nFACTURE\nFacture n° : FA-2026-0522 · 22/11/2026\nAtelier Beagle SAS — 14 rue des Tanneries, 69009 Lyon, France\nBon de commande : BC-2026-122 · TVA : FR 42 904118220\nRÉF.\nDÉSIGNATION\nQTÉ\nPU HT\nHT\nCAR-ABS\nCarters de protection thermoformés ABS noir\n40\n54,00 €\n2 160,00 €\nMontant HT :\n2 160,00 €\nTVA 20,0 % :\n432,00 €\nÀ payer :\n2 592,00 €\nObservation : Tarif remisé selon accord-cadre groupe (réf. commande BC-2026-122).\nAtelier Plasturgie Centre — 4 rue Lavoisier, 45000 Orléans · SIRET : 790 112 645 00019 · RCS Orléans B 790 112 645 · N°\nTVA Intracommunautaire : FR 66 790112645\nConditions de règlement : virement à 30 jours fin de mois · IBAN : FR76 1027 8374 5500 0203 1908 421 · Escompte pour\npaiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de\nrecouvrement de 40,00 € (art. L441-10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Atelier Plasturgie Centre",
+        "montant_ttc": 2592,
+        "numero_facture": "FA-2026-0522"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          2160
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 2160,
+        "total_ttc": 2592
+      },
+      "result": {
+        "somme_lignes_ht": 2160.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 432.0,
+        "ttc_attendu": 2592.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Plasturgie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-122"
+      },
+      "result": {
+        "resultats": [
+          {
+            "fichier": "msg_09.eml",
+            "de": "Direction Commerciale <direction@groupe-verneuil.fr>",
+            "a": "achats@atelier-beagle.fr",
+            "date": "Fri, 20 Nov 2026 15:18:00 +0100",
+            "objet": "Application remise accord-cadre -10 % sur BC-2026-122",
+            "corps": "Bonjour,\n\nEn tant que maison mère de votre site de production d'Orléans, Groupe Verneuil Industrie vous confirme que la remise annuelle accord-cadre de 10 % (-240,00 € HT, soit 54,00 € HT au lieu de 60,00 € HT pièce) est bien appliquée sur la commande BC-2026-122 (total ramené à 2 160,00 € HT).\n\nBien cordialement,\nDirection Commerciale — Groupe Verneuil Industrie"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Plasturgie"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2714,
+        "cached_tokens": 0,
+        "output_tokens": 215,
+        "thought_tokens": 379,
+        "cost_usd": 0.008526
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "BC-2026-122"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3740,
+        "cached_tokens": 1582,
+        "output_tokens": 76,
+        "thought_tokens": 57,
+        "cost_usd": 0.004353
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Verneuil"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3740,
+        "cached_tokens": 1582,
+        "output_tokens": 76,
+        "thought_tokens": 57,
+        "cost_usd": 0.004353
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "accord-cadre"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3740,
+        "cached_tokens": 1582,
+        "output_tokens": 76,
+        "thought_tokens": 57,
+        "cost_usd": 0.004353
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0522"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 3945,
+        "cached_tokens": 1691,
+        "output_tokens": 239,
+        "thought_tokens": 1128,
+        "cost_usd": 0.01376
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Atelier Plasturgie Centre",
+        "justification": "SIRET présent (790 112 645 00019), aucun doublon, calculs exacts (2 160,00 € HT + 432,00 € TVA 20 % = 2 592,00 € TTC), quantités livrées et facturées conformes (40 unités). L'écart de prix unitaire (54,00 € HT au lieu de 60,00 € HT sur BC-2026-122, soit -10 % / -240,00 € HT) est entièrement justifié par écrit par l'email msg_09.eml appliquant la remise accord-cadre.",
+        "montant_ttc": 2592,
+        "numero_facture": "FA-2026-0522",
+        "source_citee": "msg_09.eml"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0522",
+        "fournisseur": "Atelier Plasturgie Centre",
+        "montant_ttc": 2592.0,
+        "justification": "SIRET présent (790 112 645 00019), aucun doublon, calculs exacts (2 160,00 € HT + 432,00 € TVA 20 % = 2 592,00 € TTC), quantités livrées et facturées conformes (40 unités). L'écart de prix unitaire (54,00 € HT au lieu de 60,00 € HT sur BC-2026-122, soit -10 % / -240,00 € HT) est entièrement justifié par écrit par l'email msg_09.eml appliquant la remise accord-cadre.",
+        "source_citee": "msg_09.eml",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Atelier Plasturgie Centre · FA-2026-0522 · 2592.00 EUR (source citée : msg_09.eml)",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 5642,
+        "cached_tokens": 1896,
+        "output_tokens": 235,
+        "thought_tokens": 341,
+        "cost_usd": 0.010081
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"ecart_justifie\", \"numero_facture\": \"FA-2026-0522\", \"montant_ttc\": 2592.0, \"justification\": \"SIRET présent (790 112 645 00019), aucun doublon, calculs exacts (2 160,00 € HT + 432,00 € TVA 20 % = 2 592,00 € TTC), quantités livrées et facturées conformes (40 unités). L'écart de prix unitaire (54,00 € HT au lieu de 60,00 € HT sur BC-2026-122, soit -10 % / -240,00 € HT) est entièrement justifié par écrit par l'email msg_09.eml confirmant l'application de la remise accord-cadre.\", \"source_citee\": \"msg_09.eml\"}"
+    }
+  ]
+}

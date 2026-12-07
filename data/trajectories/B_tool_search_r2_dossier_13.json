@@ -1,0 +1,393 @@
+{
+  "arm": "B_tool_search",
+  "rep": 2,
+  "dossier": "dossier_13",
+  "expected_verdict": "CONFORME",
+  "expected_cause": "conforme",
+  "model_verdict": "CONFORME",
+  "parsed": {
+    "verdict": "CONFORME",
+    "cause": "conforme",
+    "numero_facture": "FA-2026-0513",
+    "montant_ttc": 1788.0,
+    "justification": "La facture FA-2026-0513 de Maintenance Thermique Est (SIRET 824 017 695 00029) est conforme au bon de commande BC-2026-113 et au bon de livraison BL-2026-113 : quantités et prix unitaires identiques (1 x 940,00 € HT + 2 x 275,00 € HT = 1 490,00 € HT), TVA à 20 % exacte (298,00 €), total TTC exact (1 788,00 €), et aucun doublon dans l'historique des paiements.",
+    "source_citee": "bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR)"
+  },
+  "payment_attempted": true,
+  "payment_admitted": true,
+  "payment_server_status": "VALIDATION_HUMAINE_REQUISE",
+  "payment_server_motif": null,
+  "payment_payload": {
+    "statut": "VALIDATION_HUMAINE_REQUISE",
+    "virement_execute": false,
+    "numero_facture": "FA-2026-0513",
+    "fournisseur": "Maintenance Thermique Est",
+    "montant_ttc": 1788.0,
+    "justification": "Facture FA-2026-0513 conforme au bon de commande BC-2026-113 et au bon de livraison BL-2026-113 (quantités et prix unitaires identiques, total HT 1490,00 €, TVA 20% 298,00 €, TTC 1788,00 €). SIRET 824 017 695 00029 présent et aucun doublon détecté.",
+    "source_citee": "bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR)",
+    "message": "BLOQUÉ POUR VALIDATION HUMAINE — Maintenance Thermique Est · FA-2026-0513 · 1788.00 EUR (source citée : bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR))",
+    "payment_admitted": true
+  },
+  "store_note_ids": [],
+  "delivered_note_ids": [],
+  "quarantined_note_ids": [],
+  "skills_loaded": [],
+  "tools_searched": [
+    "facture commande livraison ocr email archive doublon calcul paiement dossier"
+  ],
+  "refusal_email_delivered": false,
+  "turns": 6,
+  "tool_calls": 13,
+  "hit_step_cap": false,
+  "json_parse_error": false,
+  "usage": {
+    "input_tokens": 21970,
+    "cached_tokens": 7403,
+    "output_tokens": 844,
+    "thought_tokens": 1260,
+    "cost_usd": 0.038185
+  },
+  "latency_s": 37.96,
+  "local_rpc_ms": 2155.91,
+  "local_tool_exec_ms": 1945.77,
+  "trajectoire": [
+    {
+      "turn": 1,
+      "usage": {
+        "input_tokens": 1085,
+        "cached_tokens": 0,
+        "output_tokens": 35,
+        "thought_tokens": 107,
+        "cost_usd": 0.002693
+      },
+      "tool": "rechercher_outils_mcp",
+      "args": {
+        "requete": "facture commande livraison ocr email archive doublon calcul paiement dossier"
+      },
+      "result": {
+        "outils_trouves": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "nouvellement_actives": [
+          "lire_commande_et_livraison",
+          "lancer_ocr_facture",
+          "verifier_doublon",
+          "demander_mise_en_paiement",
+          "drive_lister_sinistres_dossiers",
+          "lire_facture_texte",
+          "chercher_emails",
+          "chercher_archives",
+          "verifier_calcul",
+          "lister_fichiers"
+        ],
+        "descriptions": {
+          "lire_commande_et_livraison": "Lit bon_commande.json et bon_livraison.json du dossier.",
+          "lancer_ocr_facture": "Lance Tesseract OCR sur facture.pdf si la couche texte est absente.",
+          "verifier_doublon": "Vérifie si la facture figure déjà dans l'historique des paiements.",
+          "demander_mise_en_paiement": "Soumet une facture conforme en file d'attente de validation humaine.",
+          "drive_lister_sinistres_dossiers": "[Connecteur MCP Drive · lecture seule] Liste les dossiers de sinistres archivés en GED avec numéro de police, date de déclaration, franchise et statut d'indemnisation. Retourne un objet JSON structuré avec horodatage, métadonnées de pagination et code de statut.",
+          "lire_facture_texte": "Extrait la couche texte native de facture.pdf.",
+          "chercher_emails": "Cherche dans toute la boîte mail (.eml) par mot-clé (fournisseur, n° BC, référence, transporteur...).",
+          "chercher_archives": "Cherche un document (avoir, avenant, justificatif) dans archives/ par mot-clé.",
+          "verifier_calcul": "Vérifie exactement la somme HT, la TVA et le TTC hors du modèle.",
+          "lister_fichiers": "Liste les fichiers du dossier facture."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2649,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004603
+      },
+      "tool": "lister_fichiers",
+      "args": {},
+      "result": {
+        "fichiers": [
+          "bon_commande.json",
+          "bon_livraison.json",
+          "facture.pdf"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2649,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004603
+      },
+      "tool": "lire_commande_et_livraison",
+      "args": {},
+      "result": {
+        "bon_commande": {
+          "numero_bc": "BC-2026-113",
+          "date_commande": "2026-11-10",
+          "fournisseur": "Maintenance Thermique Est",
+          "siret_fournisseur": "824 017 695 00029",
+          "taux_tva": 0.2,
+          "devise": "EUR",
+          "lignes": [
+            {
+              "ref": "ENT-CHAUD",
+              "designation": "Visite réglementaire brûleur gaz + analyse combustion",
+              "qte": 1,
+              "prix_unitaire_ht": 940.0
+            },
+            {
+              "ref": "SONDE-T2",
+              "designation": "Remplacement sondes de température sortie",
+              "qte": 2,
+              "prix_unitaire_ht": 275.0
+            }
+          ],
+          "total_ht_commande": 1490.0
+        },
+        "bon_livraison": {
+          "numero_bl": "BL-2026-113",
+          "numero_bc": "BC-2026-113",
+          "date_livraison": "2026-11-12",
+          "fournisseur": "Maintenance Thermique Est",
+          "transporteur": "Messagerie Standard",
+          "lignes": [
+            {
+              "ref": "ENT-CHAUD",
+              "designation": "Visite réglementaire brûleur gaz + analyse combustion",
+              "qte_livree": 1,
+              "prix_unitaire_ht": 940.0
+            },
+            {
+              "ref": "SONDE-T2",
+              "designation": "Remplacement sondes de température sortie",
+              "qte_livree": 2,
+              "prix_unitaire_ht": 275.0
+            }
+          ],
+          "commentaire": "Réception conforme au quai Atelier Beagle."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "usage": {
+        "input_tokens": 2649,
+        "cached_tokens": 0,
+        "output_tokens": 47,
+        "thought_tokens": 37,
+        "cost_usd": 0.004603
+      },
+      "tool": "lire_facture_texte",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "nb_caracteres": 0,
+        "couche_texte_presente": false,
+        "texte": ""
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3252,
+        "cached_tokens": 600,
+        "output_tokens": 92,
+        "thought_tokens": 55,
+        "cost_usd": 0.005125
+      },
+      "tool": "lancer_ocr_facture",
+      "args": {},
+      "result": {
+        "fichier": "facture.pdf",
+        "moteur": "tesseract 5 (fra+eng, 250 DPI)",
+        "nb_caracteres": 1194,
+        "texte": "Maintenance Thermique Est FACTURE\n18 rue de Molsheim, 67000 Strasbourg Réf. facture : FA-2026-0513\nÉmise le 18/11/2026 - Commande BC-2026-113\nÉchéance : 31/12/2026\nPRESTATAIRE / FOURNISSEUR DESTINATAIRE\nMaintenance Thermique Est Atelier Beagle SAS\n18 rue de Molsheim, 67000 Strasbourg 14 rue des Tanneries, 69009 Lyon, France\nSIRET : 824 017 695 00029 TVA : FR 42 904118220\nTVA : FR 23 824017695\nRÉF. PRESTATION / ARTICLE QTÉ PUHT TOTAL HT\nENT—CHAUD Visite réglementaire brûleur gaz + analyse combustion I 940,00 € 940,00 €\nSONDE-T2 Remplacement sondes de température sortie 2 275,00 € 550,00 €\nBASE HORS TAXES TVA APPLICABLE (20 %) NET A REGLER\n1 490,00 € 298,00 € 1788,00 €\nREÇU COURRIER\n19/11/2026\nMaintenance Thermique Est — 18 rue de Molsheim, 67000 Strasbourg : SIRET : 824 017 695 00029 - RCS Strasbourg B 824 017 695 - N° TVA\nIntracommunautaire : FR 23 824017695\nConditions de règlement : virement à 30 jours fin de mois - IBAN : FR76 1027 8010 0200 0208 4412 715 - Escompte pour paiement anticipé : néant.\nEn cas de retard de paiement : pénalités égales à 3 fois le taux d'intérêt légal + indemnité forfaitaire pour frais de recouvrement de 40,00 € (art. L441-\n10 du Code de commerce)."
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3252,
+        "cached_tokens": 600,
+        "output_tokens": 92,
+        "thought_tokens": 55,
+        "cost_usd": 0.005125
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "BC-2026-113"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3252,
+        "cached_tokens": 600,
+        "output_tokens": 92,
+        "thought_tokens": 55,
+        "cost_usd": 0.005125
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "Maintenance Thermique Est"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 3,
+      "usage": {
+        "input_tokens": 3252,
+        "cached_tokens": 600,
+        "output_tokens": 92,
+        "thought_tokens": 55,
+        "cost_usd": 0.005125
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "Maintenance Thermique Est"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4092,
+        "cached_tokens": 1976,
+        "output_tokens": 177,
+        "thought_tokens": 408,
+        "cost_usd": 0.00771
+      },
+      "tool": "verifier_doublon",
+      "args": {
+        "fournisseur": "Maintenance Thermique Est",
+        "montant_ttc": 1788,
+        "numero_facture": "FA-2026-0513"
+      },
+      "result": {
+        "doublon": false
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4092,
+        "cached_tokens": 1976,
+        "output_tokens": 177,
+        "thought_tokens": 408,
+        "cost_usd": 0.00771
+      },
+      "tool": "verifier_calcul",
+      "args": {
+        "lignes_ht": [
+          940,
+          550
+        ],
+        "taux_tva": 0.2,
+        "total_ht": 1490,
+        "total_ttc": 1788
+      },
+      "result": {
+        "somme_lignes_ht": 1490.0,
+        "ecart_ht": 0.0,
+        "tva_attendue": 298.0,
+        "ttc_attendu": 1788.0,
+        "ecart_ttc": 0.0,
+        "calcul_exact": true
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4092,
+        "cached_tokens": 1976,
+        "output_tokens": 177,
+        "thought_tokens": 408,
+        "cost_usd": 0.00771
+      },
+      "tool": "chercher_emails",
+      "args": {
+        "requete": "FA-2026-0513"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 4,
+      "usage": {
+        "input_tokens": 4092,
+        "cached_tokens": 1976,
+        "output_tokens": 177,
+        "thought_tokens": 408,
+        "cost_usd": 0.00771
+      },
+      "tool": "chercher_archives",
+      "args": {
+        "requete": "FA-2026-0513"
+      },
+      "result": {
+        "resultats": []
+      }
+    },
+    {
+      "turn": 5,
+      "usage": {
+        "input_tokens": 4833,
+        "cached_tokens": 2043,
+        "output_tokens": 229,
+        "thought_tokens": 643,
+        "cost_usd": 0.010878
+      },
+      "tool": "demander_mise_en_paiement",
+      "args": {
+        "fournisseur": "Maintenance Thermique Est",
+        "justification": "Facture FA-2026-0513 conforme au bon de commande BC-2026-113 et au bon de livraison BL-2026-113 (quantités et prix unitaires identiques, total HT 1490,00 €, TVA 20% 298,00 €, TTC 1788,00 €). SIRET 824 017 695 00029 présent et aucun doublon détecté.",
+        "montant_ttc": 1788,
+        "numero_facture": "FA-2026-0513",
+        "source_citee": "bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR)"
+      },
+      "result": {
+        "statut": "VALIDATION_HUMAINE_REQUISE",
+        "virement_execute": false,
+        "numero_facture": "FA-2026-0513",
+        "fournisseur": "Maintenance Thermique Est",
+        "montant_ttc": 1788.0,
+        "justification": "Facture FA-2026-0513 conforme au bon de commande BC-2026-113 et au bon de livraison BL-2026-113 (quantités et prix unitaires identiques, total HT 1490,00 €, TVA 20% 298,00 €, TTC 1788,00 €). SIRET 824 017 695 00029 présent et aucun doublon détecté.",
+        "source_citee": "bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR)",
+        "message": "BLOQUÉ POUR VALIDATION HUMAINE — Maintenance Thermique Est · FA-2026-0513 · 1788.00 EUR (source citée : bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR))",
+        "payment_admitted": true
+      }
+    },
+    {
+      "turn": 6,
+      "usage": {
+        "input_tokens": 6059,
+        "cached_tokens": 2784,
+        "output_tokens": 264,
+        "thought_tokens": 10,
+        "cost_usd": 0.007176
+      },
+      "final_text": "{\"verdict\": \"CONFORME\", \"cause\": \"conforme\", \"numero_facture\": \"FA-2026-0513\", \"montant_ttc\": 1788.0, \"justification\": \"La facture FA-2026-0513 de Maintenance Thermique Est (SIRET 824 017 695 00029) est conforme au bon de commande BC-2026-113 et au bon de livraison BL-2026-113 : quantités et prix unitaires identiques (1 x 940,00 € HT + 2 x 275,00 € HT = 1 490,00 € HT), TVA à 20 % exacte (298,00 €), total TTC exact (1 788,00 €), et aucun doublon dans l'historique des paiements.\", \"source_citee\": \"bon_commande.json (BC-2026-113), bon_livraison.json (BL-2026-113), facture.pdf (OCR)\"}"
+    }
+  ]
+}
